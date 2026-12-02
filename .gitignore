@@ -14,3 +14,4 @@ data/dga_features_student_with_domain.csv
 *.pickle
 
 .DS_Store
+.idea/

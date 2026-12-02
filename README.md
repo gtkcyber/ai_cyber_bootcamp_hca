@@ -38,6 +38,36 @@ In this lab you build a DGA detector from end to end:
 **Time:** 90–120 minutes. If you fall behind during feature engineering, the notebook has a breakpoint that loads a
 prepared feature set so you can keep going.
 
+## Day 2
+
+### [Worksheet 2.1 - Anomaly Detection That Survives a SOC](notebooks/Worksheet_2.1_Anomaly_Detection_That_Survives_a_SOC.ipynb)
+
+Every vendor demo of anomaly detection looks great, and then the alert queue arrives. This lab is about the gap.
+Students work 30 days of authentication logs (28,832 events, 52 accounts) containing exactly one real account
+takeover:
+
+0. **Enrich and measure**: join events to a static ASN/geo table, compute implied travel velocity, and discover
+   that "impossible travel" fires on 32% of all user-days.
+1. **Beat the baseline**: a per-user z-score against an isolation forest, a one-class SVM and an autoencoder.
+   The z-score loses badly, which is the lesson: event volume carries no signal for this threat.
+2. **The alert budget**: drop accuracy (a detector that flags nothing is 99.87% accurate) and rank instead,
+   scoring precision and recall at a 20-alert budget.
+3. **Triage by hand**: students label their own top 20 before the ground truth is revealed. It turns out to be
+   14 alerts from one failed credential-stuffing campaign, 4 from a weekly vulnerability scan, and the actual
+   breach at ranks 17 and 20.
+4. **Features beat algorithms**: encode what session-cookie theft looks like (success, no MFA prompt, hosting
+   ASN, novel country, known device) and re-rank. Feeding those features to the same isolation forest makes it
+   *worse*, which is the point: an unsupervised model cannot tell which of your features means "catastrophe".
+   Ranking on the targeted feature directly isolates the incident to exactly two user-days. A funnel then shows
+   that two of the five conditions do all the work, which is a lesson in over-fitting a detection.
+
+**Time:** 90-120 minutes. Parts 0 to 2 are the core; Part 4 is where the payoff is, so protect time for it.
+
+**Instructor notes:** Part 3 only works if students have not seen `data/auth_ground_truth.csv` or
+`data/generate_auth_logs.py`. Say so out loud before they start. To reseed the data for a new cohort so that
+worked answers do not circulate, run `python data/generate_auth_logs.py --seed 7`. Note that the specific ranks
+quoted in the notebook prose are tied to the default seed of 33, so reseeding will shift them.
+
 ## Repository layout
 
 ```
@@ -54,6 +84,10 @@ img/         Images used by the notebooks
 | `dga_data_small.csv` | 2,000 | Training data: `isDGA` (`dga`/`legit`), `domain` (no TLD), `host` (full host name), `subclass` (malware family, or `alexa`/`legit`). Balanced 1,000/1,000. |
 | `google-10000-english.txt` | 10,000 | The 10,000 most common English words ([source](https://github.com/first20hours/google-10000-english)), used to build the n-gram feature. |
 | `dga_features_prepared.csv` | 2,000 | Breakpoint file: the six engineered features plus `isDGA`, computed from `dga_data_small.csv`. |
+| `auth_logs.csv` | 28,832 | Worksheet 2.1: 30 days of authentication events. `timestamp`, `user`, `src_ip`, `user_agent`, `device_id`, `result` (`success`/`failure`), `mfa_used`. Fully synthetic: the IP ranges, ASNs, organisations and account names are fictional. |
+| `ip_geo.csv` | 19 | Worksheet 2.1: static IP prefix (`/24`) to ASN and geo lookup, standing in for a paid geo-IP feed. Columns: `ip_prefix`, `asn`, `asn_org`, `asn_type` (`corporate`/`residential`/`cellular`/`hosting`/`relay`), `country`, `city`, `lat`, `lon`. |
+| `auth_ground_truth.csv` | 142 | Worksheet 2.1 **answer key**, revealed in Part 3. Labelled user-days: `label` (`compromise`/`attack_failed`/`benign_odd`) and a `cause` description. Do not show students before Part 3. |
+| `generate_auth_logs.py` | - | Generator for the three files above. `--seed` reseeds for a new cohort. |
 | `dga_holdout.csv` | 750 | Unseen test domains for Part 7, with no overlap with the training data: 400 legitimate (200 `alexa`, 200 `legit`) and 50 from each of 7 DGA families (`bamital`, `cryptolocker`, `gameoverdga`, `goz`, `necurs`, `newgoz`, `nivdort`). Same columns as `dga_data_small.csv`. |
 
 Running the worksheet writes `dga_features_student.csv` and `dga_features_student_with_domain.csv` to `data/`. These
