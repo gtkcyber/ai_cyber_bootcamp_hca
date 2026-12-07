@@ -8,13 +8,14 @@ Run it from inside the ``data`` directory:
 
     python generate_prepared_embeddings.py
 
-It writes three float16 files:
+It writes four float16 files:
 
 * ``sqli_synthetic_embeddings_prepared.npy``: one row per query in
   ``enriched_sql_injection_dataset_1000.csv``, in file order.
 * ``sqli_kaggle_embeddings_prepared.npy``: one row per query returned by ``load_kaggle_queries``.
 * ``email_subject_embeddings_prepared.npy``: one row per subject in the sorted list of unique
   subjects returned by ``load_email_subjects``.
+* ``reference_phrases_embeddings_prepared.npy``: one row per entry in ``REFERENCE_PHRASES``.
 
 The loader functions below are also imported by the worksheet, so the row order here and in the
 notebook always agree.
@@ -28,6 +29,16 @@ import pandas as pd
 MODEL_NAME = 'paraphrase-MiniLM-L6-v2'
 EMAIL_SAMPLE_SIZE = 50_000
 RANDOM_STATE = 33
+
+# The reference phrases Worksheet 3.1 compares email subjects against (Part 2). The first one is the
+# single phrase used in Task 2D. They are prepared too, so Part 2 works without the live model.
+REFERENCE_PHRASES = [
+    'please verify your email',
+    'confirm your email address to activate your account',
+    'your verification code is 123456',
+    'welcome to your new account',
+    'reset your password',
+]
 
 
 def clean_subject(subject: str) -> str:
@@ -75,3 +86,5 @@ if __name__ == '__main__':
 
     _, subjects = load_email_subjects('.')
     _encode(model, subjects, 'email_subject_embeddings')
+
+    _encode(model, REFERENCE_PHRASES, 'reference_phrases_embeddings')
