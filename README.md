@@ -68,6 +68,34 @@ takeover:
 worked answers do not circulate, run `python data/generate_auth_logs.py --seed 7`. Note that the specific ranks
 quoted in the notebook prose are tied to the default seed of 33, so reseeding will shift them.
 
+## Day 3
+
+### [Worksheet 3.1 - Embeddings as Features](notebooks/Worksheet_3.1_Embeddings_as_Features.ipynb)
+
+An embedding model turns any piece of text into a fixed-length list of numbers, and those numbers are ordinary
+features. Students compute embeddings and then hand the same kind of vector to three different tools, for three
+different security problems:
+
+0. **What an embedding is**: encode a few phrases and see that meaning, not shared words, decides what is close
+   ("your one-time code" sits nowhere near "your one-time discount"), and that a normal query and its
+   `OR 1=1 --` twin look almost identical to a general-purpose model.
+1. **Classification, SQL injection**: train the same random forest on eight hand-built lexical features and on
+   embeddings, spot a label-leaking column, write the feature extractor by hand, then test on real Kaggle data.
+   On real training data embeddings win; trained on a 1,000-row ChatGPT set and tested on real traffic, they
+   catch under 4% of injections, worse than the hand-built features.
+2. **Similarity search, shadow IT**: find the services staff signed up for from verification emails in a
+   50,000-email sample. A keyword regex flags 500+ mostly-marketing emails; cosine similarity to a reference
+   phrase gives a short, clean list, and several phrases trade precision for recall.
+3. **Clustering**: K-Means on the same subject embeddings, with no labels and no description, finds an
+   account-and-security cluster holding about three-quarters of Part 2's hits.
+
+**Time:** 90-120 minutes. The two large encoding steps take a minute or two each on a laptop CPU.
+
+**If the model can't download:** the notebook needs `sentence-transformers` and a one-time ~90 MB download of
+`paraphrase-MiniLM-L6-v2` from Hugging Face. If that fails, or a laptop is too slow, students set
+`USE_PREPARED = True` in the first cell and every embedding step loads the precomputed
+`data/*_prepared.npy` files instead (Part 0 and Task 1F still need the live model).
+
 ## Repository layout
 
 ```
@@ -89,9 +117,14 @@ img/         Images used by the notebooks
 | `auth_ground_truth.csv` | 142 | Worksheet 2.1 **answer key**, revealed in Part 3. Labelled user-days: `label` (`compromise`/`attack_failed`/`benign_odd`) and a `cause` description. Do not show students before Part 3. |
 | `generate_auth_logs.py` | - | Generator for the three files above. `--seed` reseeds for a new cohort. |
 | `dga_holdout.csv` | 750 | Unseen test domains for Part 7, with no overlap with the training data: 400 legitimate (200 `alexa`, 200 `legit`) and 50 from each of 7 DGA families (`bamital`, `cryptolocker`, `gameoverdga`, `goz`, `necurs`, `newgoz`, `nivdort`). Same columns as `dga_data_small.csv`. |
+| `enriched_sql_injection_dataset_1000.csv` | 1,000 | Worksheet 3.1: ChatGPT-generated SQL queries, 500 `safe` / 500 `injection`, with eight engineered lexical columns and an `injection_type` column that leaks the label. |
+| `Modified_SQL_Dataset.csv` | 30,919 | Worksheet 3.1: real SQL queries and injection payloads from [Kaggle](https://www.kaggle.com/datasets/sajid576/sql-injection-dataset). `Query`, `Label` (1 = injection). |
+| `clean_email.csv` | 148,000 | Worksheet 3.1: email metadata (sender, recipient, subject; no bodies) used for the shadow-IT hunt. The worksheet samples 50,000 rows. |
+| `*_prepared.npy` | - | Worksheet 3.1 breakpoint files: float16 `paraphrase-MiniLM-L6-v2` embeddings of the synthetic and Kaggle queries, the 39,462 unique subjects in the email sample, and the five Part 2 reference phrases. |
+| `generate_prepared_embeddings.py` | - | Generator for the `*_prepared.npy` files, and the sampling functions the worksheet imports so its rows line up with them. |
 
-Running the worksheet writes `dga_features_student.csv` and `dga_features_student_with_domain.csv` to `data/`. These
-are gitignored.
+Running Worksheet 1.1 writes `dga_features_student.csv` and `dga_features_student_with_domain.csv` to `data/`, and
+Worksheet 3.1 caches the embeddings it computes as `data/*_cache.npy`. These are gitignored.
 
 ## Instructors
 

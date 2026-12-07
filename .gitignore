@@ -12,6 +12,7 @@ data/dga_features_student.csv
 data/dga_features_student_with_domain.csv
 *.pkl
 *.pickle
+data/*_cache.npy
 
 .DS_Store
 .idea/
