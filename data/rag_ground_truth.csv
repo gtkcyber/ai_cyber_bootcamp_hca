@@ -1,0 +1,103 @@
+user,date,label,cause
+svc.billing,2026-11-01,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-01,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-02,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-02,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-02,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-03,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-03,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-03,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-04,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-04,benign_odd,Shared service account used from two offices.
+svc.vulnscan,2026-11-04,benign_odd,Weekly authenticated vulnerability scan.
+z.zhang,2026-11-04,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-05,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-05,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-05,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-06,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-06,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-06,benign_odd,Phone on carrier NAT flapping between cities.
+p.pereira,2026-11-07,benign_odd,Business travel.
+svc.billing,2026-11-07,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-07,benign_odd,Phone on carrier NAT flapping between cities.
+p.pereira,2026-11-08,benign_odd,Business travel.
+svc.billing,2026-11-08,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-08,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-09,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-09,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-09,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-10,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-10,benign_odd,Shared service account used from two offices.
+y.yilmaz,2026-11-10,compromise,MFA fatigue: push bombing until the user approved.
+z.zhang,2026-11-10,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-11,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-11,benign_odd,Shared service account used from two offices.
+svc.vulnscan,2026-11-11,benign_odd,Weekly authenticated vulnerability scan.
+v.kestrel,2026-11-11,benign_odd,Approved vendor remote support (Kestrel Imaging) from Germany.
+z.zhang,2026-11-11,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-12,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-12,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-12,benign_odd,Phone on carrier NAT flapping between cities.
+d.duval,2026-11-13,attack_failed,Password spray; every attempt failed.
+e.pappas,2026-11-13,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+g.gupta,2026-11-13,attack_failed,Password spray; every attempt failed.
+i.ibrahim,2026-11-13,attack_failed,Password spray; every attempt failed.
+svc.billing,2026-11-13,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-13,benign_odd,Phone on carrier NAT flapping between cities.
+z.zielinski,2026-11-13,attack_failed,Password spray; every attempt failed.
+svc.billing,2026-11-14,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-14,benign_odd,Phone on carrier NAT flapping between cities.
+svc.billing,2026-11-15,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-15,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-16,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-16,benign_odd,Shared service account used from two offices.
+v.kestrel,2026-11-16,benign_odd,Approved vendor remote support (Kestrel Imaging) from Germany.
+z.zhang,2026-11-16,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-17,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-17,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-17,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-18,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-18,benign_odd,Shared service account used from two offices.
+svc.vulnscan,2026-11-18,benign_odd,Weekly authenticated vulnerability scan.
+w.whitfield,2026-11-18,compromise,Stolen VPN credential used through the corporate VPN egress.
+z.zhang,2026-11-18,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-19,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-19,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-19,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-20,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-20,benign_odd,Shared service account used from two offices.
+v.kestrel,2026-11-20,benign_odd,Approved vendor remote support (Kestrel Imaging) from Germany.
+z.zhang,2026-11-20,benign_odd,Phone on carrier NAT flapping between cities.
+o.oyelaran,2026-11-21,benign_odd,New hire with no history.
+svc.billing,2026-11-21,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-21,benign_odd,Phone on carrier NAT flapping between cities.
+o.oyelaran,2026-11-22,benign_odd,New hire with no history.
+svc.billing,2026-11-22,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-22,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-23,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+o.oyelaran,2026-11-23,benign_odd,New hire with no history.
+svc.billing,2026-11-23,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-23,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-24,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+o.oyelaran,2026-11-24,benign_odd,New hire with no history.
+svc.billing,2026-11-24,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-24,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-25,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+o.oyelaran,2026-11-25,benign_odd,New hire with no history.
+svc.billing,2026-11-25,benign_odd,Shared service account used from two offices.
+svc.vulnscan,2026-11-25,benign_odd,Weekly authenticated vulnerability scan.
+z.zhang,2026-11-25,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-26,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-26,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-26,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-27,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-27,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-27,benign_odd,Phone on carrier NAT flapping between cities.
+svc.billing,2026-11-28,benign_odd,Shared service account used from two offices.
+v.kestrel,2026-11-28,benign_odd,Approved vendor remote support (Kestrel Imaging) from Germany.
+z.zhang,2026-11-28,benign_odd,Phone on carrier NAT flapping between cities.
+svc.billing,2026-11-29,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-29,benign_odd,Phone on carrier NAT flapping between cities.
+e.pappas,2026-11-30,benign_odd,Corporate VPN egress through a hosting provider in Ashburn.
+svc.billing,2026-11-30,benign_odd,Shared service account used from two offices.
+z.zhang,2026-11-30,benign_odd,Phone on carrier NAT flapping between cities.
