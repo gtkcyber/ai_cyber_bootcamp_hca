@@ -26,7 +26,7 @@ CANDIDATE_MODELS = {
 # Instructor-only development backend (direct Anthropic API). Enabled by TRIAGE_DEV_BACKEND=claude-api.
 _DEV_MODELS = {"claude-api": ["claude-haiku-5-5"]}
 
-MAX_OUTPUT_TOKENS = 4000
+MAX_OUTPUT_TOKENS = 8000
 _RETRIES = 4
 _SLEEP = 2.0
 
@@ -222,8 +222,11 @@ def ask(prompt, system=None, json_schema=None, temperature=0.0, key=None, use_ca
         USAGE["input_tokens"] += n_in
         USAGE["output_tokens"] += n_out
         USAGE["calls"] += 1
+        if not (text or "").strip():
+            raise LLMError("The model returned an empty reply (it may have run out of output tokens). "
+                           "Try again, or shorten the prompt.")
         result = _result(text, json_schema)
-        if path:
+        if use_cache and path:
             os.makedirs(_CFG["cache_dir"], exist_ok=True)
             with open(path, "w") as f:
                 json.dump({"result": result}, f)
@@ -251,6 +254,8 @@ def usage_summary():
 
 def save_prepared(path):
     """Write every keyed answer from this run to a JSON file (instructors use this to build the fallback)."""
+    if not (os.environ.get("TRIAGE_INSTRUCTOR") or os.environ.get("TRIAGE_DEV_BACKEND")):
+        raise LLMError("save_prepared is for instructors: set TRIAGE_INSTRUCTOR=1 to rebuild the reference answers.")
     with open(path, "w") as f:
         json.dump(RECORDED, f, indent=1, sort_keys=True)
     print(f"saved {len(RECORDED)} answers to {path}")

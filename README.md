@@ -152,9 +152,37 @@ jupyter nbconvert --to notebook --execute --inplace \
     "Worksheet_4.1_Prompt_Engineering_for_Alert_Triage-Answers.ipynb" --ExecutePreprocessor.timeout=1800
 ```
 
-(with `GOOGLE_CLOUD_PROJECT` set). The last cell rewrites `triage_llm_responses_prepared.json`. For development
+(with `GOOGLE_CLOUD_PROJECT` and `TRIAGE_INSTRUCTOR=1` set). The last cell rewrites
+`triage_llm_responses_prepared.json`; it is not included in the student notebook. For development
 without Vertex, `TRIAGE_DEV_BACKEND=claude-api` plus `ANTHROPIC_API_KEY` sends the same calls to the direct
 Anthropic API; it is instructor-only and not mentioned in the notebooks.
+
+## Day 5
+
+### [Worksheet 5.1 - RAG: Have We Seen This Before?](notebooks/Worksheet_5.1_RAG_Have_We_Seen_This_Before.ipynb)
+
+Day 4's best prompt carried three hand-picked examples. This lab replaces them with retrieval: for each alert,
+find the most similar cases the SOC has already closed and give the model those, with their verdicts and the
+analysts' notes. The data is six months of closed cases (120 alerts) plus a new month to triage, for the same
+fictional hospital network:
+
+0. **Setup**: the Day 4 Vertex AI client and the Day 3 embedding model (with prepared embeddings as a fallback).
+1. **The case history**: what the retrieval corpus contains, and why it is three-quarters benign.
+2. **Retrieval without an LLM**: cosine top-k, scored by neighbour agreement and k-NN accuracy, comparing three
+   things to embed: the raw alert card, a plain-English behaviour summary, and Day 2's numeric features.
+3. **RAG triage**: Day 4's prompt with and without retrieved cases, scored on the same queue, with a check that
+   every cited case ID was actually retrieved.
+4. **Where it breaks**: a novel attack (a stolen VPN credential) whose nearest precedent is all "benign VPN";
+   "precedent is evidence, not a verdict"; and a counting question that retrieval cannot answer.
+
+**Time:** 90-120 minutes.
+
+**Instructor notes:** Don't show `data/rag_ground_truth.csv` or `data/generate_case_history.py` before Part 2.
+`python data/generate_case_history.py --seed 7` reseeds everything (including the prepared embeddings) and fails
+loudly if the new queue loses either compromise or the vendor account. The reference answers are provisional in
+the same way as Day 4's (Claude Haiku 5.5 via the direct API); re-run
+`answers/Worksheet_5.1_RAG_Have_We_Seen_This_Before-Answers.ipynb` on Vertex with `TRIAGE_INSTRUCTOR=1` to
+rebuild `rag_llm_responses_prepared.json`.
 
 ## Repository layout
 
@@ -188,6 +216,12 @@ img/         Images used by the notebooks
 | `generate_triage_logs.py` | - | Generator for the three `triage_*` files. Reuses Day 2's generator; never changes Day 2's files. |
 | `triage_data.py`, `triage_scoring.py`, `llm_client.py` | - | Worksheet 4.1 helpers: alert queue and cards, scoring, and the Vertex AI client (`ask()`). |
 | `triage_llm_responses_prepared.json` | - | Worksheet 4.1 reference LLM answers used when `USE_PREPARED = True`. |
+| `case_history.csv` | 120 | Worksheet 5.1: closed cases from six past months: alert card, behaviour summary, verdict, analyst note, numeric features. |
+| `rag_auth_logs.csv` | 28,766 | Worksheet 5.1: the new month (November) to triage. Same columns as `auth_logs.csv`. |
+| `rag_ip_geo.csv` | 22 | Worksheet 5.1: IP prefix table, adding a fictional vendor datacenter. |
+| `rag_ground_truth.csv` | 102 | Worksheet 5.1 **answer key** for the new month. |
+| `generate_case_history.py`, `rag.py` | - | Worksheet 5.1 generator and retrieval helpers (summaries, embeddings, `retrieve()`, scoring). |
+| `rag_*_embeddings_prepared.npy`, `rag_llm_responses_prepared.json` | - | Worksheet 5.1 fallbacks: embeddings and reference LLM answers. |
 
 Running Worksheet 1.1 writes `dga_features_student.csv` and `dga_features_student_with_domain.csv` to `data/`, and
 Worksheet 3.1 caches the embeddings it computes as `data/*_cache.npy`. These are gitignored.
