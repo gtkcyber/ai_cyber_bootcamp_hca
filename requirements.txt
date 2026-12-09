@@ -7,3 +7,5 @@ scikit-learn
 shap
 lime
 sentence-transformers
+google-genai
+anthropic[vertex]

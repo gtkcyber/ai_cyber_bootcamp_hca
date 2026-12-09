@@ -16,3 +16,6 @@ data/*_cache.npy
 
 .DS_Store
 .idea/
+
+# Worksheet 4.1 LLM response cache
+data/llm_cache/
