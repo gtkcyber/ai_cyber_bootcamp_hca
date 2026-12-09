@@ -96,6 +96,66 @@ different security problems:
 `USE_PREPARED = True` in the first cell and every embedding step loads the precomputed
 `data/*_prepared.npy` files instead (Part 0 and Task 1F still need the live model).
 
+## Day 4
+
+### [Worksheet 4.1 - Prompt Engineering for Alert Triage](notebooks/Worksheet_4.1_Prompt_Engineering_for_Alert_Triage.ipynb)
+
+Day 2 ended with a queue of 20 alerts and an analyst deciding which one is real. This lab asks whether an LLM can
+help with that decision, and teaches prompt engineering by measuring it. The data is a new month of synthetic
+authentication logs for the same fictional hospital network (new people, new oddities, and an MFA-fatigue
+compromise instead of Day 2's cookie theft):
+
+0. **Call an LLM on Vertex AI**: projects, regions, models and tokens; a preflight check reports which models the
+   student's GCP project can reach (Gemini or Claude) and how to fix each failure in one line.
+1. **The naive approach**: paste a day of raw logs and ask for anomalies, then fact-check the answer against the
+   data. An LLM is not a detector.
+2. **Alert cards**: rebuild the Day 2 queue on the new data and render each alert as a compact card: the
+   user-day's events as a timeline plus the user's baseline.
+3. **Five prompt versions, each scored**: bare question, role and labels, rubric, structured JSON output with
+   quoted evidence (checked automatically for made-up values), and few-shot examples taken from Day 2's incidents.
+4. **Trust, but verify**: re-run the best prompt to see which alerts change label, and sort the remaining mistakes
+   into "better prompt", "more context" and "needs a human".
+
+**Time:** 90-120 minutes.
+
+#### Setup on Google Cloud
+
+The lab calls models on Vertex AI with Application Default Credentials. No API keys are handed out.
+
+1. **Credentials:** on a laptop, install the Google Cloud CLI and run `gcloud auth application-default login`. In
+   Vertex AI Workbench or Colab Enterprise there is nothing to do.
+2. **Project:** set `PROJECT_ID` in the notebook's Part 0 config cell (or the `GOOGLE_CLOUD_PROJECT` environment
+   variable). The account needs the **Vertex AI User** role, and the **Vertex AI API** must be enabled.
+3. **Models:** Gemini is available by default. To use Claude, a project admin enables it once in **Vertex AI
+   Model Garden** and checks quota. The candidate model IDs are in `CANDIDATE_MODELS` in `data/llm_client.py`;
+   update them if Model Garden lists newer ones.
+4. **Region:** `REGION = 'global'` works for current models. If the preflight says a model was not found, try
+   `us-central1` (Gemini) or `us-east5` (Claude).
+
+**If no model is reachable** (no project, API disabled, quota exhausted mid-class), students set
+`USE_PREPARED = True` in the first cell. Every step then uses the reference answers in
+`data/triage_llm_responses_prepared.json`; only writing their own prompts needs a live model. A full live run uses
+roughly 150 model calls; answers are cached in `data/llm_cache/`, so re-running cells is free.
+
+**Instructor notes:** Don't show `data/triage_ground_truth.csv` or `data/generate_triage_logs.py` before Part 3,
+where the notebook loads the key to score prompts. `python data/generate_triage_logs.py --seed 7` reseeds the
+data for a new cohort; the alert-queue mix is tuned for seed 33, so check it after reseeding.
+
+**Reference answers are provisional.** The answers notebook and the prepared responses were produced with Claude
+through the direct Anthropic API, because no Vertex project was available while the lab was built. Before
+teaching, re-run them on a Vertex project (ideally HCA's) and review the discussion text against the new output:
+
+```bash
+cd answers
+rm -rf ../data/llm_cache
+jupyter nbconvert --to notebook --execute --inplace \
+    "Worksheet_4.1_Prompt_Engineering_for_Alert_Triage-Answers.ipynb" --ExecutePreprocessor.timeout=1800
+```
+
+(with `GOOGLE_CLOUD_PROJECT` set). The last cell rewrites `triage_llm_responses_prepared.json`. For development
+without Vertex, `TRIAGE_DEV_BACKEND=claude-api` plus `ANTHROPIC_API_KEY` sends the same calls to the direct
+Anthropic API; it is instructor-only and not mentioned in the notebooks.
+
 ## Repository layout
 
 ```
@@ -122,6 +182,12 @@ img/         Images used by the notebooks
 | `clean_email.csv` | 148,000 | Worksheet 3.1: email metadata (sender, recipient, subject; no bodies) used for the shadow-IT hunt. The worksheet samples 50,000 rows. |
 | `*_prepared.npy` | - | Worksheet 3.1 breakpoint files: float16 `paraphrase-MiniLM-L6-v2` embeddings of the synthetic and Kaggle queries, the 39,462 unique subjects in the email sample, and the five Part 2 reference phrases. |
 | `generate_prepared_embeddings.py` | - | Generator for the `*_prepared.npy` files, and the sampling functions the worksheet imports so its rows line up with them. |
+| `triage_auth_logs.csv` | 27,482 | Worksheet 4.1: a new month of authentication events, same columns as `auth_logs.csv`. Fully synthetic. |
+| `triage_ip_geo.csv` | 21 | Worksheet 4.1: Day 2's IP prefix table plus two fictional hosting providers. |
+| `triage_ground_truth.csv` | 134 | Worksheet 4.1 **answer key**: labelled user-days (`compromise` / `attack_failed` / `benign_odd`). Loaded in Part 3 for scoring. |
+| `generate_triage_logs.py` | - | Generator for the three `triage_*` files. Reuses Day 2's generator; never changes Day 2's files. |
+| `triage_data.py`, `triage_scoring.py`, `llm_client.py` | - | Worksheet 4.1 helpers: alert queue and cards, scoring, and the Vertex AI client (`ask()`). |
+| `triage_llm_responses_prepared.json` | - | Worksheet 4.1 reference LLM answers used when `USE_PREPARED = True`. |
 
 Running Worksheet 1.1 writes `dga_features_student.csv` and `dga_features_student_with_domain.csv` to `data/`, and
 Worksheet 3.1 caches the embeddings it computes as `data/*_cache.npy`. These are gitignored.
