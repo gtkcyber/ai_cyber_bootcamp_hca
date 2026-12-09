@@ -135,14 +135,14 @@ The lab calls models on Vertex AI with Application Default Credentials. No API k
 **If no model is reachable** (no project, API disabled, quota exhausted mid-class), students set
 `USE_PREPARED = True` in the first cell. Every step then uses the reference answers in
 `data/triage_llm_responses_prepared.json`; only writing their own prompts needs a live model. A full live run uses
-roughly 150 model calls; answers are cached in `data/llm_cache/`, so re-running cells is free.
+roughly 160 model calls (about 0.8M input tokens; cents on Haiku or Gemini Flash); answers are cached in `data/llm_cache/`, so re-running cells is free.
 
 **Instructor notes:** Don't show `data/triage_ground_truth.csv` or `data/generate_triage_logs.py` before Part 3,
 where the notebook loads the key to score prompts. `python data/generate_triage_logs.py --seed 7` reseeds the
 data for a new cohort; the alert-queue mix is tuned for seed 33, so check it after reseeding.
 
 **Reference answers are provisional.** The answers notebook and the prepared responses were produced with Claude
-through the direct Anthropic API, because no Vertex project was available while the lab was built. Before
+Haiku 5.5 through the direct Anthropic API, because no Vertex project was available while the lab was built. Before
 teaching, re-run them on a Vertex project (ideally HCA's) and review the discussion text against the new output:
 
 ```bash

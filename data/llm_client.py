@@ -21,10 +21,10 @@ import pandas as pd
 # Model IDs to try, in order. Check the Vertex AI Model Garden for newer ones.
 CANDIDATE_MODELS = {
     "gemini": ["gemini-2.5-flash", "gemini-2.5-pro"],
-    "claude-vertex": ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
+    "claude-vertex": ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"],
 }
 # Instructor-only development backend (direct Anthropic API). Enabled by TRIAGE_DEV_BACKEND=claude-api.
-_DEV_MODELS = {"claude-api": ["claude-opus-5-5"]}
+_DEV_MODELS = {"claude-api": ["claude-haiku-5-5"]}
 
 MAX_OUTPUT_TOKENS = 4000
 _RETRIES = 4

@@ -81,8 +81,9 @@ def score(preds, queue, truth, version="", show=True):
 def check_evidence(reply, card):
     """Evidence items whose value does not appear anywhere in the card: things the model made up."""
     items = (reply or {}).get("evidence") or []
-    text = card.lower()
-    return [e for e in items if isinstance(e, dict) and str(e.get("value", "")).strip().lower() not in text]
+    norm = lambda x: " ".join(str(x).lower().split())  # ignore differences in spacing
+    text = norm(card)
+    return [e for e in items if isinstance(e, dict) and norm(e.get("value", "")) not in text]
 
 
 def add_result(table, s):
