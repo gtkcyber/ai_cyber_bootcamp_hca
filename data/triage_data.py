@@ -26,6 +26,13 @@ def load_events(data_home, prefix="triage_"):
     """Read {prefix}auth_logs.csv and {prefix}ip_geo.csv, join geo, and add derived columns."""
     events = pd.read_csv(f"{data_home}/{prefix}auth_logs.csv", parse_dates=["timestamp"])
     geo = pd.read_csv(f"{data_home}/{prefix}ip_geo.csv")
+    return enrich(events, geo)
+
+
+def enrich(events, geo):
+    """Join geo onto raw events and add derived columns (works on in-memory frames)."""
+    events = events.copy()
+    events["timestamp"] = pd.to_datetime(events.timestamp, utc=True)
     events["ip_prefix"] = events.src_ip.str.rsplit(".", n=1).str[0] + ".0/24"
     events = events.merge(geo, on="ip_prefix", how="left")
     events = events.sort_values(["user", "timestamp"], kind="stable").reset_index(drop=True)
