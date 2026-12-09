@@ -1,0 +1,135 @@
+user,date,label,cause
+e.pappas,2026-10-01,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-01,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-01,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-01,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-02,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-02,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-02,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-02,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+h.reyes,2026-10-03,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-03,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-03,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+h.reyes,2026-10-04,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-04,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-04,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-05,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-05,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-05,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-05,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-06,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+f.keller,2026-10-06,benign_odd,"An ISP block with no city-level geo data, so the provider returns the geographic centre of the United States. The user never left home."
+h.reyes,2026-10-06,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-06,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-06,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-07,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-07,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-07,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+svc.vulnscan,2026-10-07,benign_odd,"Authenticated vulnerability scan every Wednesday at 01:00 from the Nashville office. Hundreds of events, most of them failures."
+w.silva,2026-10-07,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+b.gupta,2026-10-08,benign_odd,"Genuine business travel from Houston to Chicago, working from a hotel connection. Novel city and ASN, but on the user's own laptop with a normal MFA prompt."
+e.pappas,2026-10-08,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-08,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-08,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-08,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+b.gupta,2026-10-09,benign_odd,"Genuine business travel from Houston to Chicago, working from a hotel connection. Novel city and ASN, but on the user's own laptop with a normal MFA prompt."
+e.pappas,2026-10-09,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-09,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-09,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-09,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+b.gupta,2026-10-10,benign_odd,"Genuine business travel from Houston to Chicago, working from a hotel connection. Novel city and ASN, but on the user's own laptop with a normal MFA prompt."
+h.reyes,2026-10-10,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-10,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-10,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+h.reyes,2026-10-11,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-11,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-11,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-12,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-12,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-12,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-12,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-13,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-13,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-13,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-13,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+a.ahmed,2026-10-14,attack_failed,"Password spray from a hosting ASN in Bucharest. One or two guesses per account against several accounts, spread over the morning to stay under lockout thresholds. Every attempt fails."
+c.chen,2026-10-14,attack_failed,"Password spray from a hosting ASN in Bucharest. One or two guesses per account against several accounts, spread over the morning to stay under lockout thresholds. Every attempt fails."
+c.cortez,2026-10-14,attack_failed,"Password spray from a hosting ASN in Bucharest. One or two guesses per account against several accounts, spread over the morning to stay under lockout thresholds. Every attempt fails."
+e.pappas,2026-10-14,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-14,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+k.kowalski,2026-10-14,attack_failed,"Password spray from a hosting ASN in Bucharest. One or two guesses per account against several accounts, spread over the morning to stay under lockout thresholds. Every attempt fails."
+q.quigley,2026-10-14,attack_failed,"Password spray from a hosting ASN in Bucharest. One or two guesses per account against several accounts, spread over the morning to stay under lockout thresholds. Every attempt fails."
+svc.billing,2026-10-14,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+svc.vulnscan,2026-10-14,benign_odd,"Authenticated vulnerability scan every Wednesday at 01:00 from the Nashville office. Hundreds of events, most of them failures."
+w.silva,2026-10-14,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+z.zhang,2026-10-14,attack_failed,"Password spray from a hosting ASN in Bucharest. One or two guesses per account against several accounts, spread over the morning to stay under lockout thresholds. Every attempt fails."
+e.pappas,2026-10-15,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-15,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-15,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-15,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-16,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-16,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-16,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-16,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+f.keller,2026-10-17,benign_odd,"An ISP block with no city-level geo data, so the provider returns the geographic centre of the United States. The user never left home."
+h.reyes,2026-10-17,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-17,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-17,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+h.reyes,2026-10-18,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-18,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-18,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-19,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-19,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-19,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-19,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-20,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-20,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+j.moreau,2026-10-20,compromise,"MFA fatigue. The attacker has the password and sends a burst of MFA pushes from a VPS in London on a device the user has never used. The user rejects them, then approves one in the middle of the night, and the attacker keeps using the session without further prompts."
+r.joshi,2026-10-20,benign_odd,"New hire whose account first appears on day 20. Every ASN, city and device is novel because there is no history to compare against."
+svc.billing,2026-10-20,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-20,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-21,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-21,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+j.moreau,2026-10-21,compromise,"MFA fatigue. The attacker has the password and sends a burst of MFA pushes from a VPS in London on a device the user has never used. The user rejects them, then approves one in the middle of the night, and the attacker keeps using the session without further prompts."
+r.joshi,2026-10-21,benign_odd,"New hire whose account first appears on day 20. Every ASN, city and device is novel because there is no history to compare against."
+svc.billing,2026-10-21,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+svc.vulnscan,2026-10-21,benign_odd,"Authenticated vulnerability scan every Wednesday at 01:00 from the Nashville office. Hundreds of events, most of them failures."
+w.silva,2026-10-21,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-22,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-22,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+r.joshi,2026-10-22,benign_odd,"New hire whose account first appears on day 20. Every ASN, city and device is novel because there is no history to compare against."
+svc.billing,2026-10-22,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-22,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-23,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-23,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+r.joshi,2026-10-23,benign_odd,"New hire whose account first appears on day 20. Every ASN, city and device is novel because there is no history to compare against."
+svc.billing,2026-10-23,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-23,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+h.reyes,2026-10-24,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-24,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-24,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+h.reyes,2026-10-25,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-25,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-25,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-26,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-26,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-26,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-26,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-27,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+f.keller,2026-10-27,benign_odd,"An ISP block with no city-level geo data, so the provider returns the geographic centre of the United States. The user never left home."
+h.reyes,2026-10-27,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-27,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-27,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-28,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-28,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-28,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+svc.vulnscan,2026-10-28,benign_odd,"Authenticated vulnerability scan every Wednesday at 01:00 from the Nashville office. Hundreds of events, most of them failures."
+w.silva,2026-10-28,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-29,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-29,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-29,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-29,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.
+e.pappas,2026-10-30,benign_odd,"Corporate VPN egress. Traffic leaves a hosting ASN in Ashburn while the user works in Houston, so the implied velocity is permanently impossible."
+h.reyes,2026-10-30,benign_odd,Tablet mail client polling through a privacy relay. Round-the-clock events that geolocate to Chicago rather than the user's office.
+svc.billing,2026-10-30,benign_odd,"Billing service account driven from both the Houston and Denver offices at the same time. Permanent impossible travel, entirely routine."
+w.silva,2026-10-30,benign_odd,Phone on a carrier NAT whose address pool geolocates to Nashville or Atlanta at random.

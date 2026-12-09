@@ -1,0 +1,22 @@
+ip_prefix,asn,asn_org,asn_type,country,city,lat,lon
+198.51.100.0/24,64501,Memorial Health Corporate,corporate,US,Nashville,36.1627,-86.7816
+198.51.101.0/24,64501,Memorial Health Corporate,corporate,US,Houston,29.7604,-95.3698
+198.51.102.0/24,64501,Memorial Health Corporate,corporate,US,Denver,39.7392,-104.9903
+68.44.12.0/24,7922,Cumberland Broadband,residential,US,Nashville,36.1447,-86.8027
+68.44.19.0/24,7922,Cumberland Broadband,residential,US,Nashville,36.2087,-86.7211
+71.92.140.0/24,7922,Cumberland Broadband,residential,US,Franklin,35.9251,-86.8689
+24.61.88.0/24,20001,Gulf Coast Cable,residential,US,Houston,29.7199,-95.4012
+24.61.93.0/24,20001,Gulf Coast Cable,residential,US,Katy,29.7858,-95.8245
+73.14.206.0/24,33657,Front Range Fiber,residential,US,Denver,39.7098,-104.956
+97.118.33.0/24,22773,Lakeshore Telecom,residential,US,Chicago,41.8781,-87.6298
+76.20.117.0/24,11427,Sonoran Networks,residential,US,Phoenix,33.4484,-112.074
+174.230.70.0/24,6167,Vantage Mobility LTE,cellular,US,Nashville,36.1627,-86.7816
+174.230.84.0/24,6167,Vantage Mobility LTE,cellular,US,Atlanta,33.749,-84.388
+107.77.215.0/24,20057,Summit Wireless LTE,cellular,US,Memphis,35.1495,-90.049
+203.0.113.0/24,14618,Cloudspan Hosting,hosting,US,Ashburn,39.0437,-77.4875
+172.225.10.0/24,714,Orchard Private Relay,relay,US,Chicago,41.8781,-87.6298
+185.220.44.0/24,24940,Nordkern Server GmbH,hosting,DE,Frankfurt,50.1109,8.6821
+45.134.22.0/24,60781,Polder Datacenters BV,hosting,NL,Amsterdam,52.3676,4.9041
+65.49.200.0/24,7018,Heartland Legacy Telco,residential,US,Unknown (US default),39.8283,-98.5795
+192.0.2.0/24,64999,Meridian VPS Ltd,hosting,GB,London,51.5074,-0.1278
+198.18.77.0/24,64777,Vantor Cloud SRL,hosting,RO,Bucharest,44.4268,26.1025
