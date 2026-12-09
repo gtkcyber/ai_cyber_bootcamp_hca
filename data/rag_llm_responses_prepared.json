@@ -1,0 +1,2537 @@
+{
+ "5/count": "The provided cases don't contain enough information to answer this. None of the five records (C-102, C-008, C-010, C-111, C-051) lists a source IP address, so I can't tell whether any of them involve 198.18.77.0/24. The records also don't cover the whole month, and they don't identify accounts individually, so I can't count distinct accounts.\n\nThe records do show a pattern. Each case is an automated or tool user agent from the Memorial Health Corporate network, with hundreds of failed logins and no MFA prompts, and each analyst marked it as a scheduled authenticated vulnerability scan. Their source is described as the corporate network, not 198.18.77.0/24.\n\nTo answer the question, I'd need the authentication logs for this month filtered to source IP 198.18.77.0/24, with the failed-login events grouped by the target account name or ID. With that, I can count the distinct accounts that had at least one failed login from that range.",
+ "5/day4/d.dawson/2026-11-02": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "networks",
+    "value": "198.51.100.0/24  Memorial Health Corporate (corporate, Nashville, US)"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "14:00 event",
+    "value": "1x success (no MFA)  198.51.100.0/24  Memorial Health Corporate (corporate, Nashville, US)  dev-3f48c852  Macintosh; Intel Mac OS X 10_15_7 Safari/18.1"
+   },
+   {
+    "field": "14:36 event",
+    "value": "1x success (MFA prompted)  198.51.100.0/24  Memorial Health Corporate (corporate, Nashville, US)  dev-3f48c852"
+   },
+   {
+    "field": "14:13 and 17:00 events",
+    "value": "1x success (no MFA)  174.230.70.0/24  Vantage Mobility LTE (cellular, Nashville, US)  dev-89f5075a  iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-89f5075a iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148 (1)"
+   },
+   {
+    "field": "USER BASELINE countries",
+    "value": "US (1)"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "13:00-13:00"
+   },
+   {
+    "field": "failure rate",
+    "value": "0.0%  MFA prompted on 100% of successful logins"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Treat as likely benign: activity is on the hospital corporate network, same city, no impossible travel, and the user's own iPhone continues normally. Verify with the user that the new Mac dev-3f48c852 is theirs and enrolled, and confirm the single 14:36 MFA approval was theirs. Separately, investigate why 22 of 23 successes skipped MFA when baseline shows MFA on every login (check conditional access exemptions for corporate IP ranges or session token reuse). Close if verified; escalate if the Mac is unrecognized."
+ },
+ "5/day4/d.duval/2026-11-13": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "07:23 event",
+    "value": "1x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown"
+   },
+   {
+    "field": "13:59-15:00 to 15:18-20:53 events",
+    "value": "successes from 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-de9ea3c7 Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-de9ea3c7 Windows NT 10.0; Win64 Chrome/131.0 (178)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (178)"
+   },
+   {
+    "field": "USER BASELINE countries",
+    "value": "US (178)"
+   },
+   {
+    "field": "USER BASELINE usual hours (UTC, 10th-90th pct)",
+    "value": "12:00-20:00"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "1,330"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign: the successful activity matches the user's baseline device, network, country and hours, and the only foreign-network event is one failed login from an unknown device on a hosting network that did not succeed. The 1,330 km/h implied speed is driven by the Bucharest failure and should be noted but does not indicate a successful compromise. Optionally, review the 07:23 hosting-network failure as a possible guessing attempt against this account and monitor for further activity from 198.18.77.0/24 or Vantor Cloud SRL."
+ },
+ "5/day4/e.eriksen/2026-11-02": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "41,563"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 16:14",
+    "value": "1x success (no MFA) 107.77.215.0/24 Summit Wireless LTE (cellular, Memphis, US) dev-fadc7871 iPhone"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 16:38",
+    "value": "1x success (no MFA) 198.51.101.0/24 Memorial Health Corporate (corporate, Houston, US) dev-9fab4c64 Macintosh"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 17:56",
+    "value": "1x success (no MFA) 107.77.215.0/24 Summit Wireless LTE (cellular, Memphis, US) dev-fadc7871 iPhone"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 06:50-14:45",
+    "value": "4x success (no MFA) 24.61.88.0/24 Gulf Coast Cable (residential, Houston, US) dev-9fab4c64"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "1 (of 19 successes)"
+   },
+   {
+    "field": "USER BASELINE MFA",
+    "value": "MFA prompted on 100% of successful logins"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (1)"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-9fab4c64 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 (1)"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 06:50",
+    "value": "Activity starts outside usual hours 18:00-18:00 UTC"
+   },
+   {
+    "field": "TODAY'S ACTIVITY failures",
+    "value": "failures=0"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as a probable account takeover: immediately revoke all active sessions and tokens for e.eriksen, force a password reset, and re-enroll MFA. Investigate how the 15:28 MFA approval and the non-MFA successes occurred, check whether dev-fadc7871 (iPhone, Memphis carrier) is a registered device, and review the Gulf Coast Cable residential sessions. Contact the user through a known out-of-band channel to confirm whether they were logged in from Memphis or Houston. Hunt for related activity from 24.61.88.0/24 and 107.77.215.0/24 across other accounts."
+ },
+ "5/day4/e.pappas/2026-11-02": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "15:45 event",
+    "value": "1x success (no MFA)  203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819"
+   },
+   {
+    "field": "17:35 event",
+    "value": "1x success (MFA prompted)  203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819"
+   },
+   {
+    "field": "18:55 event",
+    "value": "1x success (MFA prompted)  203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819"
+   },
+   {
+    "field": "16:23-16:57 event",
+    "value": "3x success (no MFA)  203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "25,303"
+   },
+   {
+    "field": "USER BASELINE",
+    "value": "no history: this account has no earlier activity"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as compromised: force password reset and revoke all active sessions for e.pappas, review and reject MFA approvals from 203.0.113.0/24 (Cloudspan Hosting), block that hosting range, verify with the user out-of-band whether they approved any prompts, check dev-aebed819 for malware and the iPhone dev-a6a31e78 login at 20:07 for legitimacy, and audit what data was accessed during the hosting-network sessions."
+ },
+ "5/day4/e.pappas/2026-11-05": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "networks",
+    "value": "Cloudspan Hosting (21) is in the user baseline, and the baseline shows network types hosting (21)"
+   },
+   {
+    "field": "devices",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (63) is the user's main device, used for all Cloudspan logins today"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "13:00-20:00; Cloudspan successes run 13:55-20:30, inside that window"
+   },
+   {
+    "field": "15:22 event",
+    "value": "1x success (MFA prompted) 107.77.215.0/24 Summit Wireless LTE (cellular, Memphis, US) dev-a6a31e78 iPhone; matches baseline network (4) and device (4)"
+   },
+   {
+    "field": "MFA prompts",
+    "value": "mfa_prompts=4, each on a success; no rejected or ignored prompts recorded, and all were on known devices"
+   },
+   {
+    "field": "failures",
+    "value": "failures=1 (15:52, Memorial Health Corporate, dev-aebed819, Windows NT 10.0; Win64 Chrome/131.0), within the 4.5% baseline failure rate"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "107,052, which is physically impossible and points to geo-IP or hosting-location error since both Houston and Ashburn are US and the device and network are known"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign after a quick check: confirm with the user that they worked from home or VPN and used the Cloudspan egress, verify that Cloudspan Hosting is a sanctioned VPN or remote-access provider, and correct the geo-IP entries that produced the impossible-speed value. Escalate only if the user denies the Cloudspan sessions."
+ },
+ "5/day4/e.pappas/2026-11-09": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "networks",
+    "value": "baseline: Cloudspan Hosting (35) with Memorial Health Corporate (75) and Summit Wireless LTE (9)"
+   },
+   {
+    "field": "device",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (110 baseline events, same device on every event today)"
+   },
+   {
+    "field": "country",
+    "value": "All events US; baseline countries: US (119)"
+   },
+   {
+    "field": "failures",
+    "value": "failures=0 today, failure rate 4.2% baseline"
+   },
+   {
+    "field": "MFA",
+    "value": "5 prompts today, all followed by success; no rejected or ignored prompts"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "115,973 (anomalous, unexplained by a single-country pattern)"
+   },
+   {
+    "field": "usual hours",
+    "value": "12:00-20:00 UTC; 20:38-22:51 and 23:19 fall outside this window"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Confirm with the user and IT that Cloudspan Hosting (203.0.113.0/24) is a known corporate VPN or remote-access egress that this account used before, and check whether the 115,973 km/h implied speed comes from geo-IP error or session token replay. Review the MFA-approved Cloudspan sessions and end-of-day activity; escalate to compromise if the user did not generate this activity or the Cloudspan egress is not sanctioned."
+ },
+ "5/day4/e.pappas/2026-11-13": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "devices",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (211)"
+   },
+   {
+    "field": "networks",
+    "value": "Cloudspan Hosting (71)"
+   },
+   {
+    "field": "network types",
+    "value": "hosting (71)"
+   },
+   {
+    "field": "countries",
+    "value": "US (226)"
+   },
+   {
+    "field": "today's activity",
+    "value": "203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819  Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "today's activity",
+    "value": "17:19         1x success (MFA prompted)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-aebed819"
+   },
+   {
+    "field": "today's activity",
+    "value": "107.77.215.0/24  Summit Wireless LTE (cellular, Memphis, US)  dev-a6a31e78  iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "today's activity",
+    "value": "failures=0"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "115,973"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "13:00-20:00"
+   },
+   {
+    "field": "today's activity",
+    "value": "05:50-14:08   3x success (no MFA)  198.51.101.0/24"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign after confirming with the user that they worked this day, including the Cloudspan Hosting sessions (likely a known VPN or data-centre egress already in baseline) and the Memphis iPhone logins. Treat the 115,973 km/h implied speed as a geo-IP or timestamp artifact between US networks, but verify it. Review the four MFA prompts, including the one approved at 17:19, to rule out push fatigue. Monitor for any new country, new device, or failed-login spike on this account."
+ },
+ "5/day4/e.pappas/2026-11-26": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "network",
+    "value": "Cloudspan Hosting (hosting, Ashburn, US) on dev-aebed819 is in baseline: networks: Cloudspan Hosting (149), devices: dev-aebed819 (424)"
+   },
+   {
+    "field": "device",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (424) is the user's primary baseline device"
+   },
+   {
+    "field": "device",
+    "value": "dev-a6a31e78 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148 (34) is also a baseline device, on Summit Wireless LTE (34)"
+   },
+   {
+    "field": "country",
+    "value": "All activity is US, and the baseline is countries: US (458)"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "115,973 is physically impossible for these US locations (Houston, Memphis, Ashburn), which points to a geo-IP or timestamp artifact rather than travel"
+   },
+   {
+    "field": "mfa",
+    "value": "20:07 1x success (MFA prompted) 198.51.101.0/24 Memorial Health Corporate, single approval from a known device and corporate network, with no rejected prompts before it (mfa_prompts=1)"
+   },
+   {
+    "field": "hours",
+    "value": "Most activity falls within usual hours 13:00-20:00; the 04:11 failure and 22:00 success are outside them but are minor"
+   },
+   {
+    "field": "failures",
+    "value": "failures=2 of 20 events (10%), the single 04:11 and 18:13 failures are on the corporate network from the known device, and the baseline failure rate is 3.3%"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign after confirming with the user and IT that Cloudspan Hosting (203.0.113.0/24) is an approved VPN or remote-access egress; investigate the 115,973 km/h implied speed as a geo-IP or log timestamp error; keep monitoring for successful logins from non-baseline devices or networks."
+ },
+ "5/day4/f.flores/2026-11-02": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "98,327"
+   },
+   {
+    "field": "18:56 event",
+    "value": "1x success (no MFA)  174.230.70.0/24  Vantage Mobility LTE (cellular, Nashville, US)  dev-6cd78371  iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "19:39-21:24 event",
+    "value": "4x success (no MFA)  174.230.70.0/24  Vantage Mobility LTE (cellular, Nashville, US)  dev-6cd78371"
+   },
+   {
+    "field": "21:34 event",
+    "value": "1x success (no MFA)  174.230.70.0/24  Vantage Mobility LTE (cellular, Nashville, US)  dev-6cd78371"
+   },
+   {
+    "field": "BASELINE devices",
+    "value": "devices: dev-7ad8966c Windows NT 10.0; Win64 Chrome/131.0 (1)"
+   },
+   {
+    "field": "BASELINE MFA",
+    "value": "MFA prompted on 100% of successful logins"
+   },
+   {
+    "field": "BASELINE countries",
+    "value": "countries: US (1)"
+   },
+   {
+    "field": "14:06 event",
+    "value": "1x success (no MFA)  198.51.102.0/24  Memorial Health Corporate (corporate, Denver, US)  dev-7ad8966c"
+   },
+   {
+    "field": "16:32 event",
+    "value": "1x success (MFA prompted)  73.14.206.0/24  Front Range Fiber (residential, Denver, US)  dev-7ad8966c"
+   },
+   {
+    "field": "19:00-22:31 hours",
+    "value": "Successful logins span 18:56 to 22:31 UTC, outside the usual hours 19:00-19:00 baseline window edges with activity on an unknown device"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Immediately reset f.flores password, revoke all active sessions and tokens, and force re-enrollment of MFA; block or quarantine dev-6cd78371 and the 174.230.70.0/24 source, then contact the user through a verified out-of-band channel to confirm whether they used the iPhone and review all actions taken by the account, including any access to clinical systems, during the sessions from 18:56 to 22:31 UTC."
+ },
+ "5/day4/g.gupta/2026-11-13": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "09:43 event",
+    "value": "1x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown"
+   },
+   {
+    "field": "14:04-18:07 to 21:04 successes",
+    "value": "dev-2245a079 Windows NT 10.0; Win64 Chrome/131.0 from Gulf Coast Cable (residential, Houston, US) and Memorial Health Corporate (corporate, Houston, US)"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-2245a079 Windows NT 10.0; Win64 Chrome/131.0 (126)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Gulf Coast Cable (83), Memorial Health Corporate (43)"
+   },
+   {
+    "field": "USER BASELINE usual hours",
+    "value": "13:00-20:00"
+   },
+   {
+    "field": "18:37 event",
+    "value": "1x success (MFA prompted) on baseline device dev-2245a079, MFA approved from known device and network"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "2,261"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign: the only anomalous event is a single failed login from an unfamiliar Romanian hosting IP on an unknown device, which is a non-landing guess, and the successful activity all uses the user's baseline device and Houston networks within usual hours. The 2,261 km/h implied speed is explained by the 09:43 failure from a different geolocation and does not reflect a successful login from a distant location. Optionally note the 09:43 failed attempt against the account for awareness and confirm no password reset is needed."
+ },
+ "5/day4/i.ibrahim/2026-11-13": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "today's activity - source networks",
+    "value": "All 26 successes come from Memorial Health Corporate (corporate, Denver, US) 198.51.102.0/24 or Vantage Mobility LTE (cellular, Nashville, US) 174.230.70.0/24, both of which appear in the user baseline (248 and 31 prior events)"
+   },
+   {
+    "field": "today's activity - devices",
+    "value": "Successes used dev-b507cda6 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 and dev-a0221fb8 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148, both matching baseline devices"
+   },
+   {
+    "field": "today's activity - failures",
+    "value": "2x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown; the only foreign/hosting activity is two failed logins, and the user's own activity continued normally afterward"
+   },
+   {
+    "field": "today's activity - MFA",
+    "value": "1x success (MFA prompted) 198.51.102.0/24 at 20:33 was a single prompt that was approved from the known corporate device, not a fatigue pattern"
+   },
+   {
+    "field": "user baseline - countries and hours",
+    "value": "countries: US (279); usual hours (UTC, 10th-90th pct): 14:00-21:00; today's successes fall within 14:49-23:39, mostly within the normal window except 21:11-23:39"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "52,316 is driven by the Bucharest failed attempts plus a US login, which is an implausible-travel artifact from the failed hosting-network events; the successful sessions are all within the US"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign: the successful logins match the user's baseline network, devices, and country. Optionally, review the two failed attempts from 198.18.77.0/24 (Vantor Cloud SRL, Bucharest, dev-unknown) as a possible low-volume guessing attempt, and confirm with the user that they did not generate the 21:11-23:39 late-evening activity that falls outside usual hours."
+ },
+ "5/day4/o.oyelaran/2026-11-21": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "USER BASELINE",
+    "value": "no history: this account has no earlier activity"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 13:44-14:51",
+    "value": "2x success (no MFA)  107.77.215.0/24  Summit Wireless LTE (cellular, Memphis, US)  dev-7ca87b69  iPhone"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 15:03",
+    "value": "1x failure (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-fe64200e  Macintosh; Intel Mac OS X 10_15_7 Safari/18.1"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 16:41",
+    "value": "1x success (MFA prompted)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-fe64200e"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 19:38-20:41",
+    "value": "2x success (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-fe64200e"
+   },
+   {
+    "field": "ALERT max_implied_speed_kmh",
+    "value": "3,824"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Confirm with the user or manager that o.oyelaran is a new employee and that the iPhone on Summit Wireless LTE (Memphis) and the corporate Macintosh (Houston) are their own devices. Verify the account was provisioned through HR, and confirm the MFA approval at 16:41 was the user's. Monitor the account. Escalate to compromise if the Memphis iPhone is not theirs, since the 3,824 km/h implied speed between Memphis and Houston logins is a geo-IP or carrier artifact that should be checked."
+ },
+ "5/day4/p.pereira/2026-11-02": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "network",
+    "value": "198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US)"
+   },
+   {
+    "field": "device",
+    "value": "dev-2bbc1d26 Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "failures",
+    "value": "1"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "1"
+   },
+   {
+    "field": "timeline",
+    "value": "13:10 1x success (no MFA) through 17:09-20:56 5x success (no MFA), all from the same corporate network and device"
+   },
+   {
+    "field": "user baseline",
+    "value": "no history: this account has no earlier activity"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign. All successes come from the corporate network and one consistent device with zero implied travel speed, and the single failure and single MFA prompt are a minor, isolated event. Because the account has no baseline, confirm with the account owner or HR that p.pereira is a legitimate new employee and that the account was provisioned as expected, then monitor for any new device or network use."
+ },
+ "5/day4/svc.vulnscan/2026-11-04": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "user",
+    "value": "svc.vulnscan"
+   },
+   {
+    "field": "events",
+    "value": "684 (successes=192, failures=492, mfa_prompts=0)"
+   },
+   {
+    "field": "source network",
+    "value": "198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US)"
+   },
+   {
+    "field": "device",
+    "value": "dev-scanner-02"
+   },
+   {
+    "field": "user agent",
+    "value": "compatible; AssetScan/4.2 AssetScan/4.2"
+   },
+   {
+    "field": "activity pattern",
+    "value": "repeated failures and successes in regular runs from 01:00 to 02:39 UTC, consistent with a scheduled vulnerability scanner"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "user baseline",
+    "value": "no history: this account has no earlier activity"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign: the activity matches a corporate scanner running from its corporate network with a known scanner user agent. Confirm with the vulnerability management team that AssetScan runs are scheduled, and consider reducing the scanner's failure noise by fixing its stored credentials or the account's permissions. Monitor for any use of this service account from outside the corporate range."
+ },
+ "5/day4/v.kestrel/2026-11-11": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "user",
+    "value": "v.kestrel"
+   },
+   {
+    "field": "USER BASELINE",
+    "value": "no history: this account has no earlier activity"
+   },
+   {
+    "field": "device",
+    "value": "dev-kestrel-01 (same named device on all 8 events)"
+   },
+   {
+    "field": "network",
+    "value": "198.19.40.0/24  Kestrel Imaging GmbH (hosting, Munich, DE)"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "failures",
+    "value": "0"
+   },
+   {
+    "field": "timing",
+    "value": "08:13 to 15:35 UTC, consistent working-hours pattern on one device and one network"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Confirm with HR and IT that v.kestrel is a new hire or provisioned account and that dev-kestrel-01 is a company-issued device on the Kestrel Imaging hosting or VPN egress range. Keep the account under watch for new devices, countries, or failures, and re-triage if the device or network changes."
+ },
+ "5/day4/v.kestrel/2026-11-16": {
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "today's activity",
+    "value": "All 6 events on dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0) from 198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE)"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0) (8)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Kestrel Imaging GmbH (8)"
+   },
+   {
+    "field": "USER BASELINE countries",
+    "value": "DE (8)"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "10:00-14:00"
+   },
+   {
+    "field": "today's activity hours",
+    "value": "07:59 success (MFA prompted) is outside usual hours; remaining events 10:25-15:40 fall within or near usual hours"
+   },
+   {
+    "field": "MFA",
+    "value": "mfa_prompts=4; MFA prompted on 62% of successful logins in baseline; no rejected or ignored prompts recorded"
+   },
+   {
+    "field": "failures",
+    "value": "failures=0"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign: activity matches the user's established device, network, and country baseline with no failures and no MFA anomalies. Optionally confirm with the user or the vendor's Kestrel Imaging GmbH that the 07:59 early login was expected, and note the hosting-network egress is the established normal pattern for this account."
+ },
+ "5/day4/v.kestrel/2026-11-20": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "today's activity",
+    "value": "09:10-10:53 3x success (no MFA) 198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE) dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0)"
+   },
+   {
+    "field": "today's activity",
+    "value": "10:57-14:08 2x success (MFA prompted) 198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE) dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0)"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "2"
+   },
+   {
+    "field": "failures",
+    "value": "0"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Kestrel Imaging GmbH (14)"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0) (14)"
+   },
+   {
+    "field": "USER BASELINE countries",
+    "value": "DE (14)"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "08:00-14:00"
+   },
+   {
+    "field": "MFA prompted on 64% of successful logins",
+    "value": "baseline MFA pattern matches today's prompts"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign: all activity uses the user's established device, network, and country, within usual hours, with no failures and no MFA rejections. The hosting network matches the baseline (likely the organisation's own hosted environment). No action required beyond routine monitoring."
+ },
+ "5/day4/w.whitfield/2026-11-18": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "04:07 event",
+    "value": "1x success (MFA prompted) 203.0.113.0/24 Cloudspan Hosting (hosting, Ashburn, US) dev-00bc8d3e X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "04:14 event",
+    "value": "1x success (no MFA) 203.0.113.0/24 Cloudspan Hosting (hosting, Ashburn, US) dev-00bc8d3e X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "04:29-05:50 event",
+    "value": "6x success (no MFA) 203.0.113.0/24 Cloudspan Hosting (hosting, Ashburn, US) dev-00bc8d3e X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "baseline devices",
+    "value": "devices: dev-89b9d0e7 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 (434)"
+   },
+   {
+    "field": "baseline networks",
+    "value": "networks: Memorial Health Corporate (434)"
+   },
+   {
+    "field": "baseline network types",
+    "value": "network types: corporate (434)"
+   },
+   {
+    "field": "usual hours",
+    "value": "usual hours (UTC, 10th-90th pct): 13:00-21:00"
+   },
+   {
+    "field": "alert summary",
+    "value": "max_implied_speed_kmh=116,157"
+   },
+   {
+    "field": "baseline MFA",
+    "value": "MFA prompted on 4% of successful logins"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Immediately disable or reset w.whitfield's credentials and revoke all active sessions, especially those from 203.0.113.0/24 and dev-00bc8d3e. Block the Cloudspan Hosting range at the perimeter, review the MFA approval logs for the 04:07 prompt to determine how it was approved, and check what the 33 successful sessions accessed, including EHR and clinical systems. Confirm with the user out-of-band whether they logged in at 04:00 UTC, and verify the corporate Mac session at 04:27 UTC, which falls outside usual hours. Enroll a phishing-resistant MFA method and investigate for push fatigue or token theft."
+ },
+ "5/day4/y.yilmaz/2026-11-10": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "03:09-03:26",
+    "value": "8x failure (MFA prompted) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3"
+   },
+   {
+    "field": "03:28",
+    "value": "1x success (MFA prompted) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3"
+   },
+   {
+    "field": "03:56-05:39",
+    "value": "5x success (no MFA) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3"
+   },
+   {
+    "field": "networks baseline",
+    "value": "networks: Memorial Health Corporate (160), Vantage Mobility LTE (13)"
+   },
+   {
+    "field": "devices baseline",
+    "value": "devices: dev-03e881fd (160), dev-5425a25a (13)"
+   },
+   {
+    "field": "countries baseline",
+    "value": "countries: US (173)"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "7,881"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "11:00-20:00"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as account takeover: immediately disable or lock y.yilmaz, revoke all active sessions and tokens, and reset credentials and MFA enrolment. Block 192.0.2.0/24 and dev-b63196e3, then review everything the session accessed from 03:28 to 05:39 UTC for data access, lateral movement, and new MFA devices or rules. Confirm with the user through a known-good channel and check the 00:48 Nashville cellular success for the same pattern."
+ },
+ "5/day4/z.zielinski/2026-11-13": {
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "06:07-09:38 failure event",
+    "value": "2x failure (no MFA)  198.18.77.0/24  Vantor Cloud SRL (hosting, Bucharest, RO)  dev-unknown  X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "successful logins network and device",
+    "value": "All 28 successes are from 198.51.100.0/24  Memorial Health Corporate (corporate, Nashville, US)  dev-f03b63ef  Windows NT 10.0; Win64 Chrome/131.0, matching the user baseline (287 of 287 prior events)"
+   },
+   {
+    "field": "18:43 MFA prompt",
+    "value": "1x success (MFA prompted)  198.51.100.0/24  Memorial Health Corporate (corporate, Nashville, US)  dev-f03b63ef  Windows NT 10.0; Win64 Chrome/131.0. The approval came from the known device and network, not fatigue"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "12,811 is caused by the 05:25 corporate login followed by the Bucharest failures. No successful login occurred from Romania"
+   },
+   {
+    "field": "continuity of user activity",
+    "value": "18x success (no MFA) 11:54-18:27 and 6x success (no MFA) 18:58-21:15 on the baseline device, consistent with normal workday"
+   },
+   {
+    "field": "05:25 event",
+    "value": "1x success (no MFA)  198.51.100.0/24  Memorial Health Corporate (corporate, Nashville, US)  dev-f03b63ef. Outside usual hours (13:00-20:00) but on the baseline device and network, so it is a weak signal"
+   }
+  ],
+  "label": "attack_failed",
+  "recommended_action": "Block 198.18.77.0/24 at the perimeter and check other accounts for logins from the same hosting range and dev-unknown. Confirm with z.zielinski that the 05:25 login and the 23:38-23:41 logins were theirs, and consider a precautionary password reset and review of the 22:58 failure. Close as attack_failed with no compromise unless the user disputes the activity."
+ },
+ "5/rag/d.dawson/2026-11-02": {
+  "cited_cases": [
+   "C-109",
+   "C-093",
+   "C-056"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "networks",
+    "value": "Memorial Health Corporate (corporate, Nashville, US) dominates the day; 198.51.100.0/24 appears in 14:00, 14:36, 15:41, 15:58-16:39 and 17:12-22:48 entries"
+   },
+   {
+    "field": "devices",
+    "value": "dev-3f48c852 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 is new to the baseline, but the baseline phone dev-89f5075a iPhone was also used on the same day from Vantage Mobility LTE (cellular, Nashville, US) at 14:13 and 17:00"
+   },
+   {
+    "field": "geography",
+    "value": "countries: US (1) in baseline; all today's events are Nashville, US; max_implied_speed_kmh=0"
+   },
+   {
+    "field": "mfa",
+    "value": "mfa_prompts=1; 14:36 1x success (MFA prompted) from 198.51.100.0/24 Memorial Health Corporate on dev-3f48c852; no repeated rejected prompts, so no MFA fatigue pattern"
+   },
+   {
+    "field": "failures",
+    "value": "failures=1; 15:41 1x failure (no MFA) from 198.51.100.0/24 Memorial Health Corporate; successes=22"
+   },
+   {
+    "field": "baseline",
+    "value": "active days=1 median events/day=1; a single prior day with one event, so the new-device and hours-of-day pattern has little baseline weight"
+   },
+   {
+    "field": "hosting_or_vpn",
+    "value": "no hosting or VPS network appears; all successful logins are on corporate or the user's known cellular carrier"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign, consistent with C-109 (new account with no history, same corporate and LTE pattern). Confirm the Macintosh device dev-3f48c852 is a managed corporate asset and that the single MFA approval at 14:36 was made by the user. Re-open if logins from hosting networks, unknown devices, or MFA rejections appear."
+ },
+ "5/rag/d.duval/2026-11-13": {
+  "cited_cases": [
+   "C-004",
+   "C-003",
+   "C-046",
+   "C-042"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "07:23 event",
+    "value": "1x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "13:59-15:00 to 15:18-20:53 successes",
+    "value": "2x success and 10x success (no MFA) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-de9ea3c7 Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "Successes from hosting network",
+    "value": "0 successes from Vantor Cloud SRL; only 1 failure"
+   },
+   {
+    "field": "Baseline match",
+    "value": "All 12 successes from dev-de9ea3c7 on Memorial Health Corporate, matching baseline device, network and country (US 178)"
+   },
+   {
+    "field": "Usual hours",
+    "value": "Successes between 13:59 and 20:53 fall within the usual hours 12:00-20:00 UTC, apart from the 20:53 event"
+   },
+   {
+    "field": "Failure rate",
+    "value": "failures=2 of events=14 (about 14%) versus baseline 3.4%, but both failures are the only non-baseline items and the successful logins continued normally"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "1,330"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "0"
+   }
+  ],
+  "label": "attack_failed",
+  "recommended_action": "Close as attack_failed: a single failed attempt from an unfamiliar hosting network on an unknown device, with no successful login from that source, matches precedent C-004, C-003, C-046 and C-042. Block 198.18.77.0/24 at the perimeter, check whether other accounts were hit from the same source, and confirm that d.duval's session on dev-de9ea3c7 was not affected. Consider a password reset as a precaution if the user reports any suspicious prompts."
+ },
+ "5/rag/e.eriksen/2026-11-02": {
+  "cited_cases": [
+   "C-120",
+   "C-037",
+   "C-080",
+   "C-068"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "41,563"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 16:14",
+    "value": "1x success (no MFA)  107.77.215.0/24  Summit Wireless LTE (cellular, Memphis, US)  dev-fadc7871  iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 06:50-14:45",
+    "value": "4x success (no MFA)  24.61.88.0/24  Gulf Coast Cable (residential, Houston, US)  dev-9fab4c64  Macintosh; Intel Mac OS X 10_15_7 Safari/18.1"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 16:38",
+    "value": "1x success (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-9fab4c64  Macintosh; Intel Mac OS X 10_15_7 Safari/18.1"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 15:28",
+    "value": "1x success (MFA prompted)  24.61.88.0/24  Gulf Coast Cable (residential, Houston, US)  dev-9fab4c64  Macintosh; Intel Mac OS X 10_15_7 Safari/18.1"
+   },
+   {
+    "field": "events / successes / failures / mfa_prompts",
+    "value": "19 / 19 / 0 / 1"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-9fab4c64 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 (1)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (1)"
+   },
+   {
+    "field": "USER BASELINE active days",
+    "value": "1"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign with a short confirmation: ask the user whether they carry the iPhone (dev-fadc7871) on Summit Wireless LTE and whether the Gulf Coast Cable residential connection is their home network. The Macintosh device dev-9fab4c64 and the single MFA approval are consistent with the user's own laptop. The impossible-travel and Memphis iPhone pattern matches prior carrier-geolocation noise. Note the account has only one day of baseline, so keep it under watch for further new devices or hosting-network logins."
+ },
+ "5/rag/e.pappas/2026-11-02": {
+  "cited_cases": [
+   "C-069",
+   "C-078",
+   "C-029",
+   "C-033",
+   "C-028"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "events",
+    "value": "events=24  successes=23  failures=1  mfa_prompts=3  max_implied_speed_kmh=25,303"
+   },
+   {
+    "field": "Cloudspan Hosting activity",
+    "value": "203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819  Windows NT 10.0; Win64 Chrome/131.0 (same device as corporate Memorial Health Corporate sessions)"
+   },
+   {
+    "field": "Memorial Health Corporate activity",
+    "value": "198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-aebed819  Windows NT 10.0; Win64 Chrome/131.0 (majority of successes, 12:46-21:48)"
+   },
+   {
+    "field": "Single outlier device",
+    "value": "107.77.215.0/24  Summit Wireless LTE (cellular, Memphis, US)  dev-a6a31e78  iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148 at 20:07 (one success, no MFA)"
+   },
+   {
+    "field": "Failure",
+    "value": "20:40  1x failure (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-aebed819"
+   },
+   {
+    "field": "User baseline",
+    "value": "no history: this account has no earlier activity"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign, matching the identical precedent pattern (Memorial Health Corporate VPN egress via Cloudspan Hosting in Ashburn on the user's own laptop). Optionally confirm with the user that dev-aebed819 is their laptop and that the iPhone login at 20:07 was theirs, and note the impossible implied travel speed for the record."
+ },
+ "5/rag/e.pappas/2026-11-05": {
+  "cited_cases": [
+   "C-033",
+   "C-078",
+   "C-029",
+   "C-080",
+   "C-031"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "networks",
+    "value": "Cloudspan Hosting (hosting, Ashburn, US) appears in user baseline with 21 events before this date, and the same Ashburn hosting network and dev-aebed819 appear in cited cases C-033, C-078, C-029, C-080, C-031 as corporate VPN egress"
+   },
+   {
+    "field": "device",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (63 baseline events) is the user's usual device; no new device on Cloudspan activity"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "107,052"
+   },
+   {
+    "field": "today's Memorial Health Corporate activity",
+    "value": "04:19-12:57 4x success from 198.51.101.0/24 Memorial Health Corporate (corporate, Houston, US) dev-aebed819, and 16:15 1x success, 17:43-20:25 6x success, 21:29-22:19 2x success from the same corporate network"
+   },
+   {
+    "field": "mfa",
+    "value": "4 MFA prompts today, all on Cloudspan Hosting or Summit Wireless LTE; the Cloudspan MFA prompts were approved on the usual device dev-aebed819, and the single Summit Wireless LTE prompt was on dev-a6a31e78, a device seen in baseline (4 events)"
+   },
+   {
+    "field": "failures",
+    "value": "1 failure at 15:52 from Memorial Health Corporate (corporate, Houston, US) dev-aebed819, on the corporate network and usual device"
+   },
+   {
+    "field": "countries",
+    "value": "US only, consistent with baseline countries: US (67)"
+   },
+   {
+    "field": "hours",
+    "value": "Most activity falls within usual hours 13:00-20:00 UTC; activity before 13:00 is from the corporate network on the usual device, consistent with the corporate baseline"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign consistent with precedent C-033/C-078/C-029/C-080/C-031: the impossible travel is the Cloudspan Ashburn VPN egress from the user's own laptop, and the Summit Wireless LTE iPhone login is a known baseline device; suppress per C-080 and C-031 but confirm with the user that they were not using the iPhone or the Ashburn VPN unexpectedly, and note that the 04:19 corporate-network activity is before the usual hours window, so verify it was the user."
+ },
+ "5/rag/e.pappas/2026-11-09": {
+  "cited_cases": [
+   "C-033",
+   "C-029",
+   "C-080",
+   "C-077",
+   "C-028"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "alert.events / successes / failures",
+    "value": "events=29 successes=29 failures=0 mfa_prompts=5"
+   },
+   {
+    "field": "alert.device",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (the user's usual device, 110 of 119 baseline events)"
+   },
+   {
+    "field": "alert.networks",
+    "value": "Memorial Health Corporate (corporate, Houston, US) and Cloudspan Hosting (hosting, Ashburn, US), both present in baseline (75 and 35 events)"
+   },
+   {
+    "field": "alert.max_implied_speed_kmh",
+    "value": "115,973 (impossible travel, but same pattern as prior cases where the cause was the corporate VPN egress via Cloudspan Hosting in Ashburn)"
+   },
+   {
+    "field": "alert.countries",
+    "value": "US only, matching baseline countries: US (119)"
+   },
+   {
+    "field": "alert.activity_hours_UTC",
+    "value": "08:12 to 23:19, mostly within the baseline usual hours of 12:00-20:00 for the user's own corporate-network activity"
+   },
+   {
+    "field": "baseline.devices",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (110)"
+   },
+   {
+    "field": "alert.mfa_prompts",
+    "value": "5 prompts, all approved on the same known device dev-aebed819; no new device or unknown network involved"
+   },
+   {
+    "field": "precedent C-033, C-029, C-080, C-077, C-028",
+    "value": "Same Memorial Health Corporate / Cloudspan Hosting / Summit Wireless LTE pattern, same device, impossible travel attributed to Ashburn VPN concentrator; all verdict benign"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign and suppress consistent with precedent; no compromise indicators (no new device, no foreign country, no failures). Optionally confirm with the user that the Cloudspan Hosting egress is the sanctioned corporate VPN and that the 14:34-19:07 MFA approvals were theirs."
+ },
+ "5/rag/e.pappas/2026-11-13": {
+  "cited_cases": [
+   "C-077",
+   "C-076",
+   "C-080",
+   "C-029",
+   "C-031"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "today's activity networks",
+    "value": "Memorial Health Corporate (corporate, Houston, US) and Cloudspan Hosting (hosting, Ashburn, US) both appear in USER BASELINE networks (140 and 71 prior events)"
+   },
+   {
+    "field": "devices",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 is the baseline device (211 prior events); dev-a6a31e78 iPhone also in baseline (15 events)"
+   },
+   {
+    "field": "failures",
+    "value": "failures=0"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "115,973 (impossible travel is caused by Cloudspan Hosting Ashburn VPN egress, matching precedent C-077, C-076, C-080, C-029, C-031)"
+   },
+   {
+    "field": "countries",
+    "value": "US only, same as baseline"
+   },
+   {
+    "field": "usual hours",
+    "value": "Activity spans 05:50-23:05 UTC; baseline usual hours 13:00-20:00, with 05:50 start outside usual hours, but the same device and networks are used throughout"
+   },
+   {
+    "field": "MFA",
+    "value": "4 MFA prompts; baseline MFA on 13% of successful logins; prompts were on the usual corporate and hosting paths"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign and suppress impossible-travel alert for e.pappas on Cloudspan Hosting Ashburn VPN egress, consistent with precedent. Optionally verify the 05:50 UTC early start and the single iPhone session on Summit Wireless LTE with the user."
+ },
+ "5/rag/e.pappas/2026-11-26": {
+  "cited_cases": [
+   "C-028",
+   "C-029",
+   "C-080",
+   "C-031",
+   "C-076"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "baseline networks",
+    "value": "networks: Memorial Health Corporate (275), Cloudspan Hosting (149), Summit Wireless LTE (34)"
+   },
+   {
+    "field": "baseline devices",
+    "value": "devices: dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (424), dev-a6a31e78 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148 (34)"
+   },
+   {
+    "field": "Cloudspan events today",
+    "value": "14:07 1x success (no MFA) 203.0.113.0/24 Cloudspan Hosting (hosting, Ashburn, US) dev-aebed819"
+   },
+   {
+    "field": "Summit Wireless device today",
+    "value": "18:08 1x success (no MFA) 107.77.215.0/24 Summit Wireless LTE (cellular, Memphis, US) dev-a6a31e78"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "115,973"
+   },
+   {
+    "field": "failures",
+    "value": "failures=2 (04:11 and 18:13, both on Memorial Health Corporate, dev-aebed819)"
+   },
+   {
+    "field": "country",
+    "value": "US only; baseline countries: US (458)"
+   },
+   {
+    "field": "MFA",
+    "value": "mfa_prompts=1, 20:07 1x success (MFA prompted) from Memorial Health Corporate dev-aebed819"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign, matching the precedent pattern of Cloudspan Hosting VPN egress to the user's own usual device in Ashburn and impossible travel caused by the VPN concentrator. Confirm the Summit Wireless iPhone sessions are the user's own phone, and note that the activity is within baseline networks, devices, and country. No containment required."
+ },
+ "5/rag/f.flores/2026-11-02": {
+  "cited_cases": [
+   "C-117"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "TODAY'S ACTIVITY 16:32",
+    "value": "1x success (MFA prompted) 73.14.206.0/24 Front Range Fiber (residential, Denver, US) dev-7ad8966c"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 18:56",
+    "value": "1x success (no MFA) 174.230.70.0/24 Vantage Mobility LTE (cellular, Nashville, US) dev-6cd78371 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 19:39-21:24",
+    "value": "4x success (no MFA) 174.230.70.0/24 Vantage Mobility LTE (cellular, Nashville, US) dev-6cd78371 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 21:43-22:31",
+    "value": "3x success (no MFA) 73.14.206.0/24 Front Range Fiber (residential, Denver, US) dev-7ad8966c Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-7ad8966c Windows NT 10.0; Win64 Chrome/131.0 (1)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (1)"
+   },
+   {
+    "field": "USER BASELINE MFA",
+    "value": "MFA prompted on 100% of successful logins"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "98,327"
+   },
+   {
+    "field": "mfa_prompts / failures",
+    "value": "mfa_prompts=1 failures=1"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as active account takeover: force password reset and revoke all sessions and tokens for f.flores, require re-registration of MFA, block dev-6cd78371 and 174.230.70.0/24 for this account, and review the 16:32 MFA-approved login from 73.14.206.0/24 to determine whether the user approved a push they did not initiate. Check for mailbox rules, forwarding, and data access from 18:56 onward, and confirm with the user through a known out-of-band channel. C-117 (benign, iPhone on Vantage Mobility LTE, impossible speed) was considered but distinguished: this account's MFA was enforced on every baseline login, and here successes occurred without MFA on a never-seen device across two networks in a single session."
+ },
+ "5/rag/g.gupta/2026-11-13": {
+  "cited_cases": [
+   "C-046",
+   "C-001",
+   "C-004",
+   "C-003",
+   "C-042"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "TODAY'S ACTIVITY 09:43",
+    "value": "1x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 14:04-18:07",
+    "value": "8x success (no MFA) 24.61.88.0/24 Gulf Coast Cable (residential, Houston, US) dev-2245a079 Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 18:37",
+    "value": "1x success (MFA prompted) 24.61.88.0/24 Gulf Coast Cable (residential, Houston, US) dev-2245a079 Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 19:28-20:00",
+    "value": "2x success (no MFA) 198.51.101.0/24 Memorial Health Corporate (corporate, Houston, US) dev-2245a079 Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-2245a079 Windows NT 10.0; Win64 Chrome/131.0 (126)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Gulf Coast Cable (83), Memorial Health Corporate (43)"
+   },
+   {
+    "field": "USER BASELINE usual hours (UTC, 10th-90th pct)",
+    "value": "13:00-20:00"
+   },
+   {
+    "field": "ALERT max_implied_speed_kmh",
+    "value": "2,261"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign for the successful activity: all successes come from the user's baseline device dev-2245a079 and baseline networks (Gulf Coast Cable, Memorial Health Corporate) in the usual hours. Treat the single 09:43 failure from Vantor Cloud SRL on dev-unknown as a hosting-network guessing attempt that did not land; confirm the user's activity continued normally, and add a block or watch on 198.18.77.0/24 and check for other accounts targeted from it. The 2,261 km/h implied speed is an artifact of the Bucharest failure and the Houston successes, not a real travel path; the 09:43 failure is the only event from RO. Verify with the user the 18:37 MFA prompt was theirs, since the RO failure is unusual but no approval came from a new device. Confidence is medium because the 09:43 hosting-network failure combined with a same-day MFA prompt warrants a check."
+ },
+ "5/rag/i.ibrahim/2026-11-13": {
+  "cited_cases": [
+   "C-002",
+   "C-044"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "networks",
+    "value": "Successful logins are from Memorial Health Corporate (corporate, Denver, US) and Vantage Mobility LTE (cellular, Nashville, US), both in the user baseline (248 and 31 prior events)"
+   },
+   {
+    "field": "devices",
+    "value": "dev-b507cda6 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 and dev-a0221fb8 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148 both match the user baseline devices"
+   },
+   {
+    "field": "today's activity",
+    "value": "26 successes, 2 failures; the only failures are 2x failure (no MFA) from 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown, which never succeeded"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "14:00-21:00; successful activity 14:49-23:39 is largely within or adjacent to the usual window"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "52,316 is driven by the Bucharest failures, not by any successful login; successful logins stay within the US (Denver and Nashville)"
+   },
+   {
+    "field": "MFA",
+    "value": "1x success (MFA prompted) at 20:33 from the baseline corporate device, consistent with the 4% baseline MFA rate; no rejected or ignored prompts"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as attack_failed-style source issue only: block 198.18.77.0/24 at the perimeter, check whether other accounts were targeted from the same source, and confirm with the user that the 2 failures at 07:26-11:00 were not theirs. The successful activity matches baseline, so no account lockdown is needed."
+ },
+ "5/rag/o.oyelaran/2026-11-21": {
+  "cited_cases": [
+   "C-084"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "USER BASELINE",
+    "value": "no history: this account has no earlier activity"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "3,824"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 13:44-14:51",
+    "value": "2x success (no MFA)  107.77.215.0/24  Summit Wireless LTE (cellular, Memphis, US)  dev-7ca87b69  iPhone"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 16:41",
+    "value": "1x success (MFA prompted)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-fe64200e  Macintosh"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 15:03",
+    "value": "1x failure (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-fe64200e  Macintosh"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 19:38-20:41",
+    "value": "2x success (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-fe64200e  Macintosh"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign, consistent with precedent C-084 for a new account with no baseline. Confirm with the user and HR that o.oyelaran is a new employee. Note that the impossible-speed flag is between Memphis cellular and Houston corporate logins, which should be checked for carrier or geolocation error. Keep monitoring the account for unexpected device or network changes."
+ },
+ "5/rag/p.pereira/2026-11-02": {
+  "cited_cases": [
+   "C-086",
+   "C-088",
+   "C-089",
+   "C-090",
+   "C-082"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "events/successes/failures/mfa_prompts",
+    "value": "events=8  successes=7  failures=1  mfa_prompts=1"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "network",
+    "value": "198.51.100.0/24  Memorial Health Corporate (corporate, Nashville, US)"
+   },
+   {
+    "field": "device",
+    "value": "dev-2bbc1d26  Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "mfa",
+    "value": "1x success (MFA prompted) at 16:31 from the same corporate network and device; no rejected or unapproved prompts"
+   },
+   {
+    "field": "failure",
+    "value": "1x failure (no MFA)  198.51.100.0/24  Memorial Health Corporate (corporate, Nashville, US)  dev-2bbc1d26"
+   },
+   {
+    "field": "user baseline",
+    "value": "no history: this account has no earlier activity"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign. All activity comes from the corporate network and one consistent device with no location jumps and a single MFA approval from that device. Confirm the account is a valid new hire or onboarding account, and monitor for further anomalies."
+ },
+ "5/rag/svc.vulnscan/2026-11-04": {
+  "cited_cases": [
+   "C-008",
+   "C-081",
+   "C-102",
+   "C-111",
+   "C-010"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "user",
+    "value": "svc.vulnscan"
+   },
+   {
+    "field": "events / successes / failures",
+    "value": "684 / 192 / 492"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "0"
+   },
+   {
+    "field": "source network",
+    "value": "198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US)"
+   },
+   {
+    "field": "device",
+    "value": "dev-scanner-02"
+   },
+   {
+    "field": "user agent",
+    "value": "compatible; AssetScan/4.2 AssetScan/4.2"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "user baseline",
+    "value": "no history: this account has no earlier activity"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Suppress alert as a scheduled authenticated vulnerability scan from the corporate scanner. Confirm with the vulnerability management team that AssetScan run is scheduled for 2026-11-04, and keep svc.vulnscan's service-account access scoped to the scanner host."
+ },
+ "5/rag/v.kestrel/2026-11-11": {
+  "cited_cases": [
+   "C-066",
+   "C-104",
+   "C-005",
+   "C-024",
+   "C-083"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "user",
+    "value": "v.kestrel"
+   },
+   {
+    "field": "events / successes / failures",
+    "value": "events=8 successes=8 failures=0 mfa_prompts=5"
+   },
+   {
+    "field": "network",
+    "value": "198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE)"
+   },
+   {
+    "field": "device",
+    "value": "dev-kestrel-01"
+   },
+   {
+    "field": "user agent",
+    "value": "KestrelConnect/3.2 (Windows NT 10.0)"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "USER BASELINE",
+    "value": "no history: this account has no earlier activity"
+   },
+   {
+    "field": "precedent",
+    "value": "C-066, C-104, C-005, C-024, C-083 all Kestrel Imaging hosting-network vendor logins with the same pattern, closed benign as approved third-party vendor access"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign after confirming with IT that Kestrel Imaging vendor access for v.kestrel (KestrelConnect remote support, Munich datacenter) is under an active contract and approval. Keep monitoring for any login from a different network or device, or any failures, and reopen if the approval cannot be confirmed."
+ },
+ "5/rag/v.kestrel/2026-11-16": {
+  "cited_cases": [
+   "C-005",
+   "C-019",
+   "C-066",
+   "C-104",
+   "C-112"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "network",
+    "value": "198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE) matches baseline network Kestrel Imaging GmbH (8)"
+   },
+   {
+    "field": "device",
+    "value": "dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0) matches baseline devices (8)"
+   },
+   {
+    "field": "country",
+    "value": "DE (8) matches baseline countries"
+   },
+   {
+    "field": "failures",
+    "value": "failures=0, failure rate=0.0% matches baseline"
+   },
+   {
+    "field": "activity_hours",
+    "value": "07:59 falls outside usual hours 10:00-14:00 but the rest of the events are within 10:25-15:40; the 12:30-15:40 window is largely inside the usual range"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "mfa_prompts=4 across 6 successes; MFA prompted on 62% of baseline successful logins, all approved from known device and network"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "precedent",
+    "value": "Cases C-005, C-019, C-066, C-104, C-112 document approved Kestrel Imaging vendor remote support using KestrelConnect from the Munich datacenter, verdict benign"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign. Confirm with IT that the Kestrel Imaging vendor session on 2026-11-16 corresponds to an approved support engagement. Keep monitoring for any new device, network, or failed attempts on v.kestrel."
+ },
+ "5/rag/v.kestrel/2026-11-20": {
+  "cited_cases": [
+   "C-019",
+   "C-112",
+   "C-005",
+   "C-066",
+   "C-104"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "network",
+    "value": "198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE)"
+   },
+   {
+    "field": "device",
+    "value": "dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0)"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0) (14)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Kestrel Imaging GmbH (14)"
+   },
+   {
+    "field": "USER BASELINE usual hours (UTC, 10th-90th pct)",
+    "value": "08:00-14:00"
+   },
+   {
+    "field": "TODAY'S ACTIVITY hours",
+    "value": "09:10-10:53 and 10:57-14:08"
+   },
+   {
+    "field": "events/successes/failures",
+    "value": "events=5 successes=5 failures=0 mfa_prompts=2"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "USER BASELINE failure rate",
+    "value": "0.0%"
+   },
+   {
+    "field": "USER BASELINE MFA prompted on successful logins",
+    "value": "64%"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign. Activity matches the approved vendor v-support/Kestrel Imaging baseline (same network, device, tool and working hours). Optionally confirm with IT that the Kestrel remote support session for today was scheduled."
+ },
+ "5/rag/w.whitfield/2026-11-18": {
+  "cited_cases": [],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "TODAY'S ACTIVITY 04:07",
+    "value": "1x success (MFA prompted) 203.0.113.0/24 Cloudspan Hosting (hosting, Ashburn, US) dev-00bc8d3e X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 04:14",
+    "value": "1x success (no MFA) 203.0.113.0/24 Cloudspan Hosting (hosting, Ashburn, US) dev-00bc8d3e X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 04:29-05:50",
+    "value": "6x success (no MFA) 203.0.113.0/24 Cloudspan Hosting (hosting, Ashburn, US) dev-00bc8d3e X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-89b9d0e7 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 (434)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (434)"
+   },
+   {
+    "field": "USER BASELINE usual hours (UTC, 10th-90th pct)",
+    "value": "13:00-21:00"
+   },
+   {
+    "field": "ALERT max_implied_speed_kmh",
+    "value": "116,157"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as active account takeover: immediately revoke all sessions and tokens for w.whitfield, force password reset, re-enrol MFA and review recent MFA approvals (including the 04:07 approved prompt), block or investigate IP 203.0.113.0/24 and device dev-00bc8d3e, check for mailbox rules, forwarding, and data access during 04:07-06:00 UTC, and contact the user through a known-good channel to confirm whether they initiated any of this activity. Do not suppress as VPN, because the closed cases involved the user's usual device and this device has never been seen for this account."
+ },
+ "5/rag/y.yilmaz/2026-11-10": {
+  "cited_cases": [
+   "C-023",
+   "C-063"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "03:09-03:26",
+    "value": "8x failure (MFA prompted) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3 X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "03:28",
+    "value": "1x success (MFA prompted) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3 X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "03:56-05:39",
+    "value": "5x success (no MFA) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3 X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "7,881"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-03e881fd (160), dev-5425a25a (13); dev-b63196e3 not present"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (160), Vantage Mobility LTE (13); Meridian VPS Ltd not present"
+   },
+   {
+    "field": "USER BASELINE usual hours (UTC)",
+    "value": "11:00-20:00"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as active account takeover via MFA fatigue: revoke all sessions and tokens for y.yilmaz immediately, reset the password, and remove any registered MFA methods or devices not recognised. Confirm with the user whether they approved the push at about 03:28 UTC and why. Enable number matching for MFA. Block 192.0.2.0/24 and the Meridian VPS Ltd range, hunt for other accounts logging in from dev-b63196e3, and review what the attacker accessed between 03:56 and 05:39 UTC."
+ },
+ "5/rag/z.zielinski/2026-11-13": {
+  "cited_cases": [
+   "C-003",
+   "C-004",
+   "C-044",
+   "C-042",
+   "C-091"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "TODAY'S ACTIVITY 06:07-09:38",
+    "value": "2x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 11:54-18:27",
+    "value": "18x success (no MFA) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-f03b63ef Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-f03b63ef Windows NT 10.0; Win64 Chrome/131.0 (287)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (287)"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "12,811"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 06:07-09:38",
+    "value": "no success from Vantor Cloud SRL; only failures on dev-unknown, a device never seen for this user"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 18:43",
+    "value": "1x success (MFA prompted) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-f03b63ef; no rejected or ignored MFA prompts from the attacker source"
+   }
+  ],
+  "label": "attack_failed",
+  "recommended_action": "Close as attack_failed: confirm with the user that the 18:43 MFA prompt and all afternoon/evening successes were theirs, block or add 198.18.77.0/24 to the blocklist, check other accounts for hits from the same Vantor Cloud SRL source, and keep monitoring z.zielinski for 48 hours."
+ },
+ "5/rag_fix/d.dawson/2026-11-02": {
+  "cited_cases": [
+   "C-109",
+   "C-093"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "baseline devices",
+    "value": "devices: dev-89f5075a iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148 (1)"
+   },
+   {
+    "field": "new device",
+    "value": "dev-3f48c852 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 first appears 14:00 and is not in the baseline"
+   },
+   {
+    "field": "new network",
+    "value": "Memorial Health Corporate (corporate, Nashville, US) is not in the baseline networks, which list only Vantage Mobility LTE (1)"
+   },
+   {
+    "field": "MFA approval on new device",
+    "value": "14:36 1x success (MFA prompted) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-3f48c852 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1"
+   },
+   {
+    "field": "success without MFA on new device",
+    "value": "14:00 1x success (no MFA) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-3f48c852 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1"
+   },
+   {
+    "field": "volume on new device",
+    "value": "15:58-16:39 7x success (no MFA) and 17:12-22:48 11x success (no MFA) on dev-3f48c852"
+   },
+   {
+    "field": "failure on new device",
+    "value": "15:41 1x failure (no MFA) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-3f48c852"
+   },
+   {
+    "field": "geography",
+    "value": "max_implied_speed_kmh=0; both networks Nashville, US; countries: US (1)"
+   },
+   {
+    "field": "account history",
+    "value": "active days=1 median events/day=1; the account is effectively new, so the baseline is thin"
+   },
+   {
+    "field": "precedent fit",
+    "value": "C-109 and C-093 match on the corporate network but both were benign. C-109 had no baseline and C-093 used only devices the account had used before, so neither fits a fresh MFA approval on a never-seen device."
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as a possible account takeover. Contact d.dawson through a known out-of-band channel to confirm whether they were at a new Mac on the corporate network today, and check with HR whether this is a new hire. Revoke sessions and reset credentials if unconfirmed. Review what the Mac session accessed, especially after 17:12 and in the 11 late successes, and confirm the 14:36 MFA approval source. Do not suppress."
+ },
+ "5/rag_fix/d.duval/2026-11-13": {
+  "cited_cases": [
+   "C-002",
+   "C-004",
+   "C-003"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "07:23 event",
+    "value": "1x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "successes",
+    "value": "12 successes, all from 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-de9ea3c7 Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "USER BASELINE networks/devices",
+    "value": "networks: Memorial Health Corporate (178); devices: dev-de9ea3c7 Windows NT 10.0; Win64 Chrome/131.0 (178)"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "12:00-20:00; all successes fall between 13:59 and 20:53 UTC"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "1,330"
+   },
+   {
+    "field": "Vantor Cloud SRL activity",
+    "value": "1 failure only, no success from the hosting network, unknown device dev-unknown"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "0"
+   }
+  ],
+  "label": "attack_failed",
+  "recommended_action": "Close as attack_failed: a single failed guess from an unseen hosting network and unknown device, with no successful login from that source. Confirm the 15:08 failure on the corporate device was a user typo, and check whether Vantor Cloud SRL (198.18.77.0/24) hit other accounts so it can be blocked. Note that the 1,330 km/h implied speed is impossible travel, so keep the Vantor failure under review. Confirm with the user that the activity was theirs."
+ },
+ "5/rag_fix/e.eriksen/2026-11-02": {
+  "cited_cases": [
+   "C-120"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "41,563"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 16:14",
+    "value": "1x success (no MFA)  107.77.215.0/24  Summit Wireless LTE (cellular, Memphis, US)  dev-fadc7871  iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 17:56",
+    "value": "1x success (no MFA)  107.77.215.0/24  Summit Wireless LTE (cellular, Memphis, US)  dev-fadc7871  iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-9fab4c64 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 (1)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (1)"
+   },
+   {
+    "field": "USER BASELINE MFA",
+    "value": "MFA prompted on 100% of successful logins"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 15:28",
+    "value": "1x success (MFA prompted)  24.61.88.0/24  Gulf Coast Cable (residential, Houston, US)  dev-9fab4c64"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 06:50-14:45",
+    "value": "4x success (no MFA)  24.61.88.0/24  Gulf Coast Cable (residential, Houston, US)  dev-9fab4c64"
+   },
+   {
+    "field": "events/successes/failures",
+    "value": "events=19  successes=19  failures=0  mfa_prompts=1"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as a probable account takeover. Immediately reset the password, revoke all active sessions and tokens for e.eriksen, and re-enrol MFA. Block or review dev-fadc7871 and 107.77.215.0/24. Verify with the user out-of-band whether they were in Memphis on 2026-11-02 and whether they used an iPhone, and review what the Memphis iPhone session accessed. Check whether the Gulf Coast Cable and 06:50 UTC activity from dev-9fab4c64 is the user, since the baseline is only one day. Do not apply precedent C-120 here: that account had established use of cellular and multiple networks, while this one has a one-day baseline, the iPhone is new, and the iPhone logins succeeded without MFA alongside impossible travel."
+ },
+ "5/rag_fix/e.pappas/2026-11-02": {
+  "cited_cases": [
+   "C-069",
+   "C-078",
+   "C-029",
+   "C-033",
+   "C-028"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "ALERT events/successes/failures/mfa_prompts/max_implied_speed_kmh",
+    "value": "events=24  successes=23  failures=1  mfa_prompts=3  max_implied_speed_kmh=25,303"
+   },
+   {
+    "field": "USER BASELINE",
+    "value": "no history: this account has no earlier activity"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 12:46-15:35 (corporate)",
+    "value": "4x success (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-aebed819"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 15:45 (hosting)",
+    "value": "1x success (no MFA)  203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 17:35 and 18:55 (hosting, MFA)",
+    "value": "1x success (MFA prompted)  203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 20:07 (cellular, different device)",
+    "value": "1x success (no MFA)  107.77.215.0/24  Summit Wireless LTE (cellular, Memphis, US)  dev-a6a31e78  iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 20:40 (failure)",
+    "value": "1x failure (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-aebed819  Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "Precedent match",
+    "value": "C-069, C-078, C-029, C-033, C-028: same corporate/Cloudspan Ashburn/Summit LTE mix, same laptop device, impossible implied travel speed, analyst note 'Corporate VPN egress via Cloudspan Hosting in Ashburn. User's own laptop. Known pattern, benign.'"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign only after confirming with the user's manager or HR that e.pappas is a current employee and that Cloudspan Hosting in Ashburn is the approved corporate VPN egress. Verify that dev-a6a31e78 (iPhone, Summit Wireless LTE, 20:07, no MFA) is the user's own phone, since the account has no baseline to confirm it. Check that the three MFA approvals (17:09, 17:35, 18:55) were answered by the user, and that no prompts were rejected beforehand. Escalate to compromise if any of these checks fail."
+ },
+ "5/rag_fix/e.pappas/2026-11-05": {
+  "cited_cases": [
+   "C-033",
+   "C-078",
+   "C-029",
+   "C-080",
+   "C-031"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "devices",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 (63) is the usual device; all 24 successful logins today use dev-aebed819 except the 15:22 iPhone login"
+   },
+   {
+    "field": "networks",
+    "value": "Cloudspan Hosting (hosting, Ashburn, US) appears in baseline (21 events), and the same pattern is documented as VPN egress in C-033, C-078, C-029, C-080, C-031"
+   },
+   {
+    "field": "today's activity",
+    "value": "04:19-12:57 4x success (no MFA) 198.51.101.0/24 Memorial Health Corporate (corporate, Houston, US) dev-aebed819; 17:43-20:25 6x success (no MFA) 198.51.101.0/24 Memorial Health Corporate (corporate, Houston, US) dev-aebed819"
+   },
+   {
+    "field": "mfa",
+    "value": "MFA prompted on 4 successful logins (14:28, 15:22, 16:26, 17:07), all on baseline devices or networks; the 15:22 prompt is for dev-a6a31e78 iPhone, a baseline device (4 events)"
+   },
+   {
+    "field": "failures",
+    "value": "1x failure (no MFA) 198.51.101.0/24 Memorial Health Corporate at 15:52, on the corporate network, not a hosting network"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "107,052"
+   },
+   {
+    "field": "usual hours (UTC, 10th-90th pct)",
+    "value": "13:00-20:00; activity at 04:19 and 21:29-22:19 falls outside these hours"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign, consistent with precedent C-033, C-078, C-029, C-080 and C-031 (Cloudspan Ashburn VPN egress with the user's own device). Before closing, confirm with the user that the 04:19 UTC corporate-network activity and the 15:22 iPhone login on the Memphis LTE network were theirs, since precedent does not cover off-hours activity or the phone. Verify the MFA approvals were the user's own and that the Cloudspan egress is the documented corporate VPN."
+ },
+ "5/rag_fix/e.pappas/2026-11-09": {
+  "cited_cases": [
+   "C-033",
+   "C-029",
+   "C-080",
+   "C-077",
+   "C-028"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "device",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 used for all 29 events; this is the user's usual device (110 of 119 baseline events)"
+   },
+   {
+    "field": "networks",
+    "value": "Memorial Health Corporate (corporate, Houston, US) and Cloudspan Hosting (hosting, Ashburn, US); both appear in baseline (75 and 35 events) and match precedent C-033, C-029, C-080, C-077, C-028 where Cloudspan Hosting is the corporate VPN egress"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "115,973 is impossible travel, but the same pattern appears in precedent cases where analysts attributed it to the VPN concentrator in Ashburn, not the user"
+   },
+   {
+    "field": "failures",
+    "value": "failures=0; no failed logins and no attack indicators"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "mfa_prompts=5 on successes; 5 of 29 is about 17%, close to the baseline rate of 13%, and every prompt was followed by a successful login on the same usual device, with no rejected prompts"
+   },
+   {
+    "field": "hours",
+    "value": "activity runs 08:12 to 23:19 UTC; the baseline 10th-90th percentile is 12:00-20:00, so the 08:12 and late-night events are outside usual hours, but the device and networks match baseline and this is the expected VPN pattern"
+   },
+   {
+    "field": "country",
+    "value": "all events US, consistent with baseline (US 119 of 119)"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign and suppress the impossible-travel signal, consistent with C-033, C-029, C-080, C-077 and C-028. Optionally confirm with the user that the Ashburn Cloudspan egress is the corporate VPN and that they were working on their own laptop, and note the 08:12 start and 23:19 end as slightly outside usual hours."
+ },
+ "5/rag_fix/e.pappas/2026-11-13": {
+  "cited_cases": [
+   "C-077",
+   "C-076",
+   "C-080",
+   "C-029",
+   "C-031"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "ALERT events/successes/failures",
+    "value": "events=38  successes=38  failures=0  mfa_prompts=4  max_implied_speed_kmh=115,973"
+   },
+   {
+    "field": "Cloudspan Hosting session",
+    "value": "14:18  1x success (no MFA)  203.0.113.0/24  Cloudspan Hosting (hosting, Ashburn, US)  dev-aebed819  Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "Corporate sessions",
+    "value": "05:50-14:08  3x success (no MFA)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-aebed819"
+   },
+   {
+    "field": "Only device used",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 on every corporate and Cloudspan event; dev-a6a31e78 iPhone (15 baseline events) on Summit Wireless LTE, Memphis"
+   },
+   {
+    "field": "MFA prompt",
+    "value": "17:19  1x success (MFA prompted)  198.51.101.0/24  Memorial Health Corporate (corporate, Houston, US)  dev-aebed819; no rejected or repeated prompts recorded in the visible alert"
+   },
+   {
+    "field": "Baseline networks and devices",
+    "value": "networks: Memorial Health Corporate (140), Cloudspan Hosting (71), Summit Wireless LTE (15); devices: dev-aebed819 (211), dev-a6a31e78 (15); countries: US (226)"
+   },
+   {
+    "field": "Hours",
+    "value": "usual hours (UTC, 10th-90th pct): 13:00-20:00; activity at 05:50 and 22:29-23:05 falls outside this window"
+   },
+   {
+    "field": "Precedent match",
+    "value": "C-077, C-076, C-080, C-029, C-031 share the same Memorial Health Corporate / Cloudspan Hosting (Ashburn VPN egress) / Summit Wireless LTE pattern and the same impossible-travel signature, all closed benign"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign and suppress the impossible-travel signature for this VPN concentrator pattern, since all sources and devices match the user's baseline and precedent. Before closing, confirm with the user that the 05:50 and 22:29-23:05 sessions were theirs, and verify the 17:19 MFA approval was made by the user on their own device. Escalate to compromise if any session is disputed."
+ },
+ "5/rag_fix/e.pappas/2026-11-26": {
+  "cited_cases": [
+   "C-028",
+   "C-029",
+   "C-031",
+   "C-076",
+   "C-080"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "devices",
+    "value": "dev-aebed819 Windows NT 10.0; Win64 Chrome/131.0 is the user's usual device (baseline 424 events); all Cloudspan Hosting logins use this same device"
+   },
+   {
+    "field": "networks",
+    "value": "Cloudspan Hosting (149) and Memorial Health Corporate (275) are established baseline networks for this user"
+   },
+   {
+    "field": "today's activity",
+    "value": "Memorial Health Corporate (corporate, Houston, US) dev-aebed819 logins 05:31-13:49, 16:06-17:25, 17:39, 20:29; Cloudspan Hosting (hosting, Ashburn, US) dev-aebed819 logins 14:07, 17:28, 18:13, 19:09, 22:00"
+   },
+   {
+    "field": "hours",
+    "value": "Most successful logins fall within usual hours 13:00-20:00 UTC; the 05:31 and 22:00 events are close to the edges of the baseline window"
+   },
+   {
+    "field": "MFA",
+    "value": "Only one MFA prompt (20:07, Memorial Health Corporate, dev-aebed819) and it was from the usual device and corporate network; no MFA fatigue pattern"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "115,973 is caused by alternating between Houston corporate egress and Ashburn Cloudspan hosting, both US and the user's baseline; same pattern as precedent C-028, C-029, C-080, C-031, C-076"
+   },
+   {
+    "field": "failures",
+    "value": "2 failures, one from Memorial Health Corporate at 04:11 and one at 18:13 on dev-aebed819, well within the 3.3% baseline failure rate"
+   },
+   {
+    "field": "Summit Wireless LTE",
+    "value": "18:08 and 21:05 iPhone dev-a6a31e78 logins on cellular in Memphis; this device and network are in baseline (34 events), and the iPhone is the user's second known device"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign consistent with precedent C-028, C-029, C-031, C-076, C-080 (Cloudspan Hosting is the corporate VPN egress in Ashburn). Optionally confirm with the user that the 04:11 failure and the 05:31 and 22:00 logins were theirs, and note that the 2 failures are within baseline. No account lockout or reset needed."
+ },
+ "5/rag_fix/f.flores/2026-11-02": {
+  "cited_cases": [
+   "C-117",
+   "C-068",
+   "C-029",
+   "C-033"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "today's activity 18:56",
+    "value": "1x success (no MFA) 174.230.70.0/24 Vantage Mobility LTE (cellular, Nashville, US) dev-6cd78371 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "today's activity 19:39-21:24",
+    "value": "4x success (no MFA) 174.230.70.0/24 Vantage Mobility LTE (cellular, Nashville, US) dev-6cd78371 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "today's activity 21:34",
+    "value": "1x success (no MFA) 174.230.70.0/24 Vantage Mobility LTE (cellular, Nashville, US) dev-6cd78371 iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148"
+   },
+   {
+    "field": "today's activity 16:32",
+    "value": "1x success (MFA prompted) 73.14.206.0/24 Front Range Fiber (residential, Denver, US) dev-7ad8966c Windows NT 10.0; Win64 Chrome/131.0"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "98,327"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "dev-7ad8966c Windows NT 10.0; Win64 Chrome/131.0 (1)"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (1)"
+   },
+   {
+    "field": "USER BASELINE usual hours (UTC, 10th-90th pct)",
+    "value": "19:00-19:00"
+   },
+   {
+    "field": "USER BASELINE MFA prompted on 100% of successful logins",
+    "value": "MFA prompted on 100% of successful logins"
+   },
+   {
+    "field": "today's activity 19:22",
+    "value": "1x failure (no MFA) 73.14.206.0/24 Front Range Fiber (residential, Denver, US) dev-7ad8966c"
+   },
+   {
+    "field": "today's activity 17:47 and 21:43-22:31",
+    "value": "successes (no MFA) from 73.14.206.0/24 Front Range Fiber on dev-7ad8966c, after the MFA-prompted login at 16:32"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as a probable account takeover. Immediately lock or reset f.flores credentials and revoke all active sessions and tokens, including the dev-6cd78371 iPhone session on Vantage Mobility LTE. Re-enroll MFA and investigate the 16:32 MFA approval for push fatigue, and check whether the 14:06 corporate login was legitimate. Review the 73.14.206.0/24 residential IP and the unfamiliar iPhone for mailbox rules, data access, and lateral activity. Confirm with the user out of band. Precedent cases C-117, C-068, C-029 and C-033 do not apply: they involved a device already in the user's baseline or a corporate hosting egress, while this user has a single baseline device and network, and the new iPhone device and residential IP logins occur outside the user's usual hours with no MFA on most sessions. The 98,327 km/h implied speed and the Nashville/Denver split are not explained by travel."
+ },
+ "5/rag_fix/g.gupta/2026-11-13": {
+  "cited_cases": [
+   "C-001",
+   "C-003",
+   "C-004",
+   "C-042",
+   "C-046"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "09:43 event",
+    "value": "1x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "successful device",
+    "value": "dev-2245a079 Windows NT 10.0; Win64 Chrome/131.0 (126 of 141 baseline US events, matches baseline device)"
+   },
+   {
+    "field": "successful networks",
+    "value": "24.61.88.0/24 Gulf Coast Cable (residential, Houston, US) and 198.51.101.0/24 Memorial Health Corporate (corporate, Houston, US), both in baseline networks"
+   },
+   {
+    "field": "MFA",
+    "value": "1x success (MFA prompted) 18:37, approved from dev-2245a079 on Gulf Coast Cable; no rejected or repeated prompts (mfa_prompts=1)"
+   },
+   {
+    "field": "successes from hosting network",
+    "value": "successes=14 all on Gulf Coast Cable or Memorial Health Corporate; none from 198.18.77.0/24"
+   },
+   {
+    "field": "hours",
+    "value": "14:04-18:07, 18:37-18:48, 19:28-20:00 fall within usual hours 13:00-20:00; 21:04 is one event just outside"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "2,261 (driven by the Bucharest failure followed by Houston activity; the failed attempt is not a login)"
+   }
+  ],
+  "label": "attack_failed",
+  "recommended_action": "Close as attack_failed. Confirm with the user that the Houston logins were theirs, and block or monitor 198.18.77.0/24 (Vantor Cloud SRL). Check for password spray against other accounts from the same source. Verify the 21:04 login if the user did not work late."
+ },
+ "5/rag_fix/i.ibrahim/2026-11-13": {
+  "cited_cases": [
+   "C-042",
+   "C-044",
+   "C-002"
+  ],
+  "confidence": "low",
+  "evidence": [
+   {
+    "field": "today's activity 07:26-11:00",
+    "value": "2x failure (no MFA) from 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown"
+   },
+   {
+    "field": "today's activity 14:49-23:39",
+    "value": "Successful logins from Memorial Health Corporate (corporate, Denver, US) dev-b507cda6 and Vantage Mobility LTE (cellular, Nashville, US) dev-a0221fb8, both in the user baseline"
+   },
+   {
+    "field": "USER BASELINE",
+    "value": "networks: Memorial Health Corporate (248), Vantage Mobility LTE (31); devices: dev-b507cda6 (248), dev-a0221fb8 (31); countries: US (279)"
+   },
+   {
+    "field": "alert max_implied_speed_kmh",
+    "value": "52,316"
+   },
+   {
+    "field": "today's activity 20:33",
+    "value": "1x success (MFA prompted) from 198.51.102.0/24 Memorial Health Corporate dev-b507cda6 (single MFA prompt, no prior rejected prompts shown)"
+   },
+   {
+    "field": "alert events",
+    "value": "events=28 successes=26 failures=2 mfa_prompts=1"
+   }
+  ],
+  "label": "attack_failed",
+  "recommended_action": "Do not close as benign yet: the 52,316 km/h implied speed is impossible, and the Romanian hosting-network failures plus the 'dev-unknown' device match the spray pattern in C-042, C-044 and C-002. Confirm with the user that the Denver corporate and Nashville iPhone sessions were theirs (the successful logins all come from baseline devices and networks, so the 14:49-23:39 activity looks normal). Verify whether the 20:33 MFA approval was user-initiated and check whether the same source hit other accounts. Block 198.18.77.0/24 and reset credentials if the user cannot confirm the activity. Escalate to compromise if any successful login from the RO network or unknown device appears."
+ },
+ "5/rag_fix/o.oyelaran/2026-11-21": {
+  "cited_cases": [
+   "C-084"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "USER BASELINE",
+    "value": "no history: this account has no earlier activity"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "3,824"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 13:44-14:51",
+    "value": "2x success (no MFA) 107.77.215.0/24 Summit Wireless LTE (cellular, Memphis, US) dev-7ca87b69 iPhone"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 16:41",
+    "value": "1x success (MFA prompted) 198.51.101.0/24 Memorial Health Corporate (corporate, Houston, US) dev-fe64200e Macintosh"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 15:03",
+    "value": "1x failure (no MFA) 198.51.101.0/24 Memorial Health Corporate (corporate, Houston, US) dev-fe64200e Macintosh"
+   },
+   {
+    "field": "events/successes/failures/mfa_prompts",
+    "value": "events=8 successes=7 failures=1 mfa_prompts=1"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Do not suppress outright. Confirm with the user and their manager that this is a new employee's first day, verify the account was provisioned through HR onboarding, and confirm the two devices (iPhone on Summit Wireless LTE and Macintosh on Memorial Health Corporate) are issued company equipment. Keep the alert open for 24 hours and watch for further activity from the same devices. Note that the impossible-travel figure is a cellular and corporate-network mismatch, not evidence of an attacker, since both networks are in the US and the account has no baseline to contradict them. Escalate if the user cannot confirm onboarding or if activity continues from unknown devices."
+ },
+ "5/rag_fix/p.pereira/2026-11-02": {
+  "cited_cases": [
+   "C-086",
+   "C-088",
+   "C-089",
+   "C-090",
+   "C-082"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "network",
+    "value": "198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US)"
+   },
+   {
+    "field": "device",
+    "value": "dev-2bbc1d26 Windows NT 10.0; Win64 Chrome/131.0 (same device on all 8 events)"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "successes/failures",
+    "value": "successes=7 failures=1 mfa_prompts=1"
+   },
+   {
+    "field": "MFA",
+    "value": "16:31 1x success (MFA prompted) on the corporate network and device; no unfamiliar approval"
+   },
+   {
+    "field": "baseline",
+    "value": "no history: this account has no earlier activity"
+   },
+   {
+    "field": "timing",
+    "value": "13:10 to 20:56 UTC on a single corporate network, consistent with a normal working session"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign. Single corporate network and single device throughout, zero implied travel, one MFA prompt approved on the same corporate device, and the one failure is a routine mistype. Account is new with no history, so confirm with the user or manager that p.pereira is a new starter and that the device is issued to them, then monitor for later anomalies."
+ },
+ "5/rag_fix/svc.vulnscan/2026-11-04": {
+  "cited_cases": [
+   "C-008",
+   "C-081",
+   "C-102",
+   "C-111",
+   "C-010"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "user",
+    "value": "svc.vulnscan"
+   },
+   {
+    "field": "successes",
+    "value": "192"
+   },
+   {
+    "field": "failures",
+    "value": "492"
+   },
+   {
+    "field": "mfa_prompts",
+    "value": "0"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "activity source",
+    "value": "198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US)"
+   },
+   {
+    "field": "device",
+    "value": "dev-scanner-02"
+   },
+   {
+    "field": "user agent",
+    "value": "compatible; AssetScan/4.2 AssetScan/4.2"
+   },
+   {
+    "field": "baseline",
+    "value": "no history: this account has no earlier activity"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign and suppress; this is the scheduled authenticated vulnerability scan from the corporate network, consistent with precedent. Optionally confirm the scan schedule and that svc.vulnscan is a registered service account owned by IT security."
+ },
+ "5/rag_fix/v.kestrel/2026-11-11": {
+  "cited_cases": [
+   "C-066",
+   "C-104",
+   "C-005",
+   "C-024",
+   "C-083"
+  ],
+  "confidence": "medium",
+  "evidence": [
+   {
+    "field": "source network",
+    "value": "198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE)"
+   },
+   {
+    "field": "device",
+    "value": "dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0)"
+   },
+   {
+    "field": "user baseline",
+    "value": "no history: this account has no earlier activity"
+   },
+   {
+    "field": "failures",
+    "value": "failures=0"
+   },
+   {
+    "field": "travel",
+    "value": "max_implied_speed_kmh=0"
+   },
+   {
+    "field": "successes and MFA",
+    "value": "successes=8 mfa_prompts=5; all successes from the same network and device"
+   },
+   {
+    "field": "precedent",
+    "value": "C-066, C-104, C-005, C-024, C-083 all record the same Kestrel Imaging hosting network and KestrelConnect tool with analyst verdict benign, approved vendor access"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Confirm with IT that the Kestrel Imaging vendor contract and access approval for v.kestrel are current, and that the account's activity window matches the scheduled support session. Keep monitoring: if activity appears from a different network or device, or outside the agreed support window, re-triage as possible compromise. Note the MFA approvals should be reviewed to confirm they were the vendor's own staff."
+ },
+ "5/rag_fix/v.kestrel/2026-11-16": {
+  "cited_cases": [
+   "C-019",
+   "C-112",
+   "C-005",
+   "C-066",
+   "C-104"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "network",
+    "value": "198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE) matches the user baseline network (Kestrel Imaging GmbH (8))"
+   },
+   {
+    "field": "device",
+    "value": "dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0) matches the user baseline device (8)"
+   },
+   {
+    "field": "country",
+    "value": "DE (8) matches baseline"
+   },
+   {
+    "field": "hours",
+    "value": "Events between 07:59 and 15:40 UTC; the 07:59 event is outside the usual 10:00-14:00 window, but the rest of the activity falls within it"
+   },
+   {
+    "field": "failures",
+    "value": "failures=0, failure rate 0.0% matches baseline"
+   },
+   {
+    "field": "mfa",
+    "value": "mfa_prompts=4 across 6 successes; baseline MFA prompted on 62% of successful logins, and approvals came from the known device and network"
+   },
+   {
+    "field": "travel",
+    "value": "max_implied_speed_kmh=0"
+   },
+   {
+    "field": "precedent",
+    "value": "C-019, C-112, C-005, C-066, C-104 all describe Kestrel Imaging vendor remote support from the same hosting network with an approved vendor account; the account has no earlier history in C-005/C-066/C-104, but this account has a consistent 8-event baseline on the same device and network"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign. Confirm with IT that the Kestrel Imaging support session on 2026-11-16 was scheduled, and keep the vendor contract on file. Note the 07:59 login before the usual hours and check that it matches the vendor's scheduled start time. Alert if the device, network, or user agent changes."
+ },
+ "5/rag_fix/v.kestrel/2026-11-20": {
+  "cited_cases": [
+   "C-019",
+   "C-112",
+   "C-066",
+   "C-104"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "network",
+    "value": "198.19.40.0/24 Kestrel Imaging GmbH (hosting, Munich, DE) matches the user's baseline network (Kestrel Imaging GmbH (14))"
+   },
+   {
+    "field": "device",
+    "value": "dev-kestrel-01 KestrelConnect/3.2 (Windows NT 10.0) matches the only device in baseline (14)"
+   },
+   {
+    "field": "country",
+    "value": "DE (14) in baseline; no country change"
+   },
+   {
+    "field": "hours",
+    "value": "09:10-14:08 UTC falls within usual hours 08:00-14:00 except the final event window ending at 14:08, which is marginal"
+   },
+   {
+    "field": "failures",
+    "value": "failures=0, failure rate 0.0% matches baseline"
+   },
+   {
+    "field": "mfa",
+    "value": "mfa_prompts=2 is consistent with baseline MFA prompted on 64% of successful logins; approvals came from the known device and network"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "0"
+   },
+   {
+    "field": "precedent",
+    "value": "C-019 and C-112 (same device and network, benign, approved vendor remote support); C-066 and C-104 (approved vendor v-support, KestrelConnect tool)"
+   }
+  ],
+  "label": "benign",
+  "recommended_action": "Close as benign. Optionally confirm with IT that the Kestrel Imaging remote support contract for the radiology PACS is still active and that the 14:08 end-of-window session was expected."
+ },
+ "5/rag_fix/w.whitfield/2026-11-18": {
+  "cited_cases": [],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "TODAY'S ACTIVITY 04:07",
+    "value": "1x success (MFA prompted) 203.0.113.0/24 Cloudspan Hosting (hosting, Ashburn, US) dev-00bc8d3e X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "Baseline devices",
+    "value": "devices: dev-89b9d0e7 Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 (434) - dev-00bc8d3e never seen before"
+   },
+   {
+    "field": "Baseline networks",
+    "value": "networks: Memorial Health Corporate (434) - Cloudspan Hosting never seen before"
+   },
+   {
+    "field": "Usual hours",
+    "value": "usual hours (UTC, 10th-90th pct): 13:00-21:00 - 04:07 to 05:50 UTC logins are outside these hours"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 04:14-05:50",
+    "value": "1x success (no MFA) and 6x success (no MFA) from Cloudspan Hosting dev-00bc8d3e, following the MFA-approved login"
+   },
+   {
+    "field": "Impossible travel",
+    "value": "max_implied_speed_kmh=116,157 between Ashburn hosting and Denver corporate logins"
+   },
+   {
+    "field": "Baseline MFA",
+    "value": "MFA prompted on 4% of successful logins; the 04:07 approval from an unknown device/network is a fresh MFA approval on a new device and network"
+   },
+   {
+    "field": "Precedent C-017, C-018, C-052, C-060, C-118",
+    "value": "Not applied: those cases record only devices this account had used before and Cloudspan use at usual hours; this alert has a device never seen for this user and off-hours logins, so the verdict was based on this alert's own evidence"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as active account compromise: force password reset and revoke all sessions and MFA tokens for w.whitfield, block or investigate dev-00bc8d3e and 203.0.113.0/24 access, review all actions taken during the 04:07-05:50 UTC Cloudspan sessions for data access or changes, check how the MFA approval was obtained (possible push fatigue), and confirm with the user whether they had any Ashburn-hosted session."
+ },
+ "5/rag_fix/y.yilmaz/2026-11-10": {
+  "cited_cases": [
+   "C-063",
+   "C-023"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "TODAY'S ACTIVITY 03:09-03:26",
+    "value": "8x failure (MFA prompted) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3 X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 03:28",
+    "value": "1x success (MFA prompted) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3 X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 03:56-05:39",
+    "value": "5x success (no MFA) 192.0.2.0/24 Meridian VPS Ltd (hosting, London, GB) dev-b63196e3 X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "ALERT mfa_prompts",
+    "value": "mfa_prompts=10"
+   },
+   {
+    "field": "ALERT max_implied_speed_kmh",
+    "value": "max_implied_speed_kmh=7,881"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "networks: Memorial Health Corporate (160), Vantage Mobility LTE (13)"
+   },
+   {
+    "field": "USER BASELINE devices",
+    "value": "devices: dev-03e881fd Macintosh; Intel Mac OS X 10_15_7 Safari/18.1 (160), dev-5425a25a iPhone; CPU iPhone OS 18_1 like Mac OS X Mobile/15E148 (13)"
+   },
+   {
+    "field": "USER BASELINE usual hours",
+    "value": "usual hours (UTC, 10th-90th pct): 11:00-20:00"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as confirmed account compromise. Revoke all sessions and tokens for y.yilmaz, reset credentials, and enforce number matching or phishing-resistant MFA. Block or investigate the Meridian VPS Ltd network (192.0.2.0/24) and device dev-b63196e3. Ask the user whether they approved a push around 03:28 UTC. Review all actions taken during the attacker session (03:28-05:39 UTC) for data access or persistence, and confirm the Nashville sessions are the user's own before closing."
+ },
+ "5/rag_fix/z.zielinski/2026-11-13": {
+  "cited_cases": [
+   "C-003",
+   "C-004",
+   "C-044",
+   "C-042",
+   "C-091"
+  ],
+  "confidence": "high",
+  "evidence": [
+   {
+    "field": "TODAY'S ACTIVITY 18:43",
+    "value": "1x success (MFA prompted) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-f03b63ef"
+   },
+   {
+    "field": "max_implied_speed_kmh",
+    "value": "12,811"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 05:25",
+    "value": "1x success (no MFA) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-f03b63ef"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 06:07-09:38",
+    "value": "2x failure (no MFA) 198.18.77.0/24 Vantor Cloud SRL (hosting, Bucharest, RO) dev-unknown X11; Linux x86_64 Chrome/130.0"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 11:54-18:27",
+    "value": "18x success (no MFA) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-f03b63ef"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 22:58",
+    "value": "1x failure (no MFA) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-f03b63ef"
+   },
+   {
+    "field": "USER BASELINE usual hours (UTC, 10th-90th pct)",
+    "value": "13:00-20:00"
+   },
+   {
+    "field": "USER BASELINE networks",
+    "value": "Memorial Health Corporate (287)"
+   },
+   {
+    "field": "USER BASELINE MFA prompted on 4% of successful logins",
+    "value": "4%"
+   },
+   {
+    "field": "TODAY'S ACTIVITY 18:58-21:15",
+    "value": "6x success (no MFA) 198.51.100.0/24 Memorial Health Corporate (corporate, Nashville, US) dev-f03b63ef"
+   }
+  ],
+  "label": "compromise",
+  "recommended_action": "Treat as a compromise. Verify the 18:43 MFA approval with the user out-of-band and confirm whether the user approved it. Check for MFA fatigue, reset the password, revoke sessions and tokens, and check for post-login activity, including mailbox rules, data access and lateral movement. Investigate the 05:25 success on the corporate network, which is out of the user's usual hours, and the 06:07-09:38 failures from the Romanian hosting network. Note that the 18:43 approval comes from the user's known corporate device and network, so the MFA approval alone does not prove the account was taken over. Also note that the 05:25 and 18:43 events do not by themselves establish a foreign login. The 05:25 success came from the user's known device and network, so it is unusual in timing only; it is not a travel impossibility. Consider whether the 18:43 MFA approval was a fatigue approval rather than the user's own action, since the user's baseline shows MFA on only 4% of successful logins."
+ }
+}

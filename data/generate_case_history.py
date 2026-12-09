@@ -343,10 +343,35 @@ def check(cases, test_events, test_key, known, novel):
         assert who in queued, f"{what} ({who}) is not in the test queue"
 
 
+def corpus_texts(data_home=HERE):
+    """The texts Worksheet 5.1 embeds, in notebook order: history and test-queue cards and summaries."""
+    cases = pd.read_csv(os.path.join(data_home, "case_history.csv"))
+    ev = td.load_events(data_home, prefix="rag_")
+    q = td.build_queue(td.build_features(ev))
+    return {
+        "history_card": [rag.strip_header(c) for c in cases.card],
+        "history_summary": list(cases.summary),
+        "queue_card": [rag.strip_header(td.alert_card(ev, u, d)) for u, d in zip(q.user, q.date)],
+        "queue_summary": [rag.summarise(ev, u, d) for u, d in zip(q.user, q.date)],
+    }
+
+
+def write_prepared_embeddings(data_home=HERE):
+    model = rag.load_embedder()
+    for name, texts in corpus_texts(data_home).items():
+        vecs = rag.embed(texts, name, model, data_home).astype(np.float16)
+        np.save(os.path.join(data_home, f"rag_{name}_embeddings_prepared.npy"), vecs)
+        print(f"rag_{name}_embeddings_prepared.npy  {vecs.shape}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=33)
+    ap.add_argument("--embeddings", action="store_true", help="only (re)write the prepared embeddings")
     args = ap.parse_args()
+    if args.embeddings:
+        write_prepared_embeddings()
+        raise SystemExit
     cases, test_events, test_key, known, novel = build_all(args.seed)
     check(cases, test_events, test_key, known, novel)
     cases.to_csv(os.path.join(HERE, "case_history.csv"), index=False)
@@ -356,3 +381,4 @@ if __name__ == "__main__":
     print(f"case_history.csv      {len(cases):>6} cases  {cases.verdict.value_counts().to_dict()}")
     print(f"rag_auth_logs.csv     {len(test_events):>6} events")
     print(f"known compromise: {known}   novel compromise: {novel}")
+    write_prepared_embeddings()
