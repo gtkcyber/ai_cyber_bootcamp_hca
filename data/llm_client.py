@@ -36,6 +36,7 @@ RECORDED = {}
 USAGE = {"input_tokens": 0, "output_tokens": 0, "calls": 0}
 _CFG = {"project_id": None, "region": None, "use_prepared": False, "prepared": {}, "cache_dir": None}
 _CLIENTS = {}
+_NOTICED = set()
 
 
 class LLMError(RuntimeError):
@@ -47,6 +48,7 @@ def configure(project_id, region, use_prepared, prepared_path, cache_dir):
     _CFG.update(project_id=project_id, region=region or "global", use_prepared=bool(use_prepared),
                 cache_dir=cache_dir or None, prepared={})
     _CLIENTS.clear()
+    _NOTICED.clear()
     if use_prepared:
         if not prepared_path or not os.path.exists(prepared_path):
             raise LLMError(f"USE_PREPARED is on but {prepared_path!r} was not found.")
@@ -196,7 +198,10 @@ def ask(prompt, system=None, json_schema=None, temperature=0.0, key=None, use_ca
         if key is None or key not in _CFG["prepared"]:
             raise LLMError(f"No prepared answer for {key!r}. This prompt needs a live model "
                            "(set USE_PREPARED = False once preflight finds one).")
-        print(f"(prepared reference answer for {key}; not generated from your prompt)")
+        group = key.rsplit("/", 2)[0] if key.count("/") >= 2 else key
+        if group not in _NOTICED:
+            _NOTICED.add(group)
+            print(f"(prepared reference answers for {group}; not generated from your prompt)")
         return _CFG["prepared"][key]
     if PROVIDER is None:
         raise LLMError("No model selected. Run preflight() first, or set USE_PREPARED = True.")
