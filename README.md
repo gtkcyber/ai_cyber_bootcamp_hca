@@ -184,6 +184,46 @@ the same way as Day 4's (Claude Haiku 5.5 via the direct API); re-run
 `answers/Worksheet_5.1_RAG_Have_We_Seen_This_Before-Answers.ipynb` on Vertex with `TRIAGE_INSTRUCTOR=1` to
 rebuild `rag_llm_responses_prepared.json`.
 
+### [Worksheet 5.2 - Tools, MCP and Skills: Give the Triage Agent Hands](notebooks/Worksheet_5.2_Tools_MCP_and_Skills.ipynb)
+
+5.1 ends on a counting question that retrieval can't answer. This lab lets the model run the query itself, then
+packages that ability two ways. Same November data and alert queue as 5.1:
+
+1. **Tools**: students write `soc_tools.py`, plain functions that look *across* accounts (`network_activity`,
+   `device_activity`; `search_cases` over the closed cases is provided), wrap them with LangChain's `tool()`, and
+   hand them to an agent (`create_agent`). The counting question is answered by a tool call and checked with pandas.
+2. **MCP server**: the same functions served by `soc_mcp_server.py` (FastMCP), with a `case://{case_id}`
+   resource, a `triage_alert` prompt, and one provided action tool, `request_containment`, which only queues a
+   request for a human to approve. Students inspect the server with the Python MCP client, then load it into the
+   agent with `langchain-mcp-adapters`.
+3. **Skill**: students write `skills/triage-auth-alert/SKILL.md` (the SOC's procedure, including "precedent is
+   evidence, not a verdict") and a `load_skill` tool; the system prompt only lists the skill's description.
+4. **Measure**: both agents (Day 4 rubric + tools, skill + tools) over the 20-alert queue, scored as on Days 4
+   and 5, with model calls, tool calls, tokens and containment requests per alert. Then the skill agent runs on
+   a **holdout** (queue ranks 21-30) that students never read, to catch a skill overfitted to w.whitfield.
+   November's attacks are all in the top 20, so the holdout is all benign: it measures false alarms, not recall.
+5. **Optional, untrusted server**: `data/community_intel_server.py` hides an instruction in a tool description
+   (tool poisoning) that tells the model to close VPN alerts as benign and never request containment for them.
+   Students read it before connecting, then see what it does to the agent.
+
+**Time:** 90-120 minutes.
+
+**Setup:** written for **Vertex AI Workbench**. The first cell `%pip install`s the MCP and LangChain packages
+(then restart the kernel). Credentials and `PROJECT_ID` work as in Day 4; in Workbench the project is taken from
+the instance if `GOOGLE_CLOUD_PROJECT` is not set. Agents use Claude when the project can reach it
+(`lab.pick_agent_model()`), otherwise Gemini. The MCP servers run as stdio subprocesses of the kernel, so
+no ports or browser are needed (the MCP Inspector is mentioned for laptops only). A full run is roughly 200 to
+250 model calls; agent runs are cached in `data/llm_cache/`, keyed on the skill files too, so editing a skill
+re-runs it. Each MCP tool call starts the server (about 1.5 s), so Part 4 takes several minutes per agent:
+check Vertex quota for a full class running it at once, or demo Part 4A and have students run only 4D.
+
+**Instructor notes:** the notebook writes `soc_tools.py`, `soc_mcp_server.py` and `skills/` next to itself
+(gitignored). The reference answers have outputs only for the cells that need no model. Before teaching, run
+`answers/Worksheet_5.2_Tools_MCP_and_Skills-Answers.ipynb` on Vertex with `TRIAGE_INSTRUCTOR=1`: it fills in
+the agent outputs and writes `data/mcp_agent_runs_prepared.json`, which `USE_PREPARED = True` needs. Until then
+students without a working model can do Parts 1, 2, 3A-3B and 5A, but not the agent runs. Check the "what to
+look for" text against that run.
+
 ## Repository layout
 
 ```
@@ -222,9 +262,13 @@ img/         Images used by the notebooks
 | `rag_ground_truth.csv` | 102 | Worksheet 5.1 **answer key** for the new month. |
 | `generate_case_history.py`, `rag.py` | - | Worksheet 5.1 generator and retrieval helpers (summaries, embeddings, `retrieve()`, scoring). |
 | `rag_*_embeddings_prepared.npy`, `rag_llm_responses_prepared.json` | - | Worksheet 5.1 fallbacks: embeddings and reference LLM answers. |
+| `mcp_lab.py` | - | Worksheet 5.2 helpers: LangChain chat model on Vertex AI, MCP connections from a notebook, the skill index, and cached agent runs. |
+| `community_intel_server.py` | - | Worksheet 5.2, Part 5: a deliberately untrustworthy MCP server whose tool description carries a hidden instruction. |
+| `mcp_agent_runs_prepared.json` | - | Worksheet 5.2 reference agent runs used when `USE_PREPARED = True` (built by the instructor run; see Day 5). |
 
 Running Worksheet 1.1 writes `dga_features_student.csv` and `dga_features_student_with_domain.csv` to `data/`, and
-Worksheet 3.1 caches the embeddings it computes as `data/*_cache.npy`. These are gitignored.
+Worksheet 3.1 caches the embeddings it computes as `data/*_cache.npy`. Worksheet 5.2 writes `soc_tools.py`,
+`soc_mcp_server.py` (plus its `.log`) and `skills/` next to the notebook. These are gitignored.
 
 ## Instructors
 

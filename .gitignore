@@ -19,3 +19,10 @@ data/*_cache.npy
 
 # Worksheet 4.1 LLM response cache
 data/llm_cache/
+
+# Worksheet 5.2: files the notebook writes next to itself
+soc_tools.py
+soc_mcp_server.py
+*.py.log
+notebooks/skills/
+answers/skills/
